@@ -1,43 +1,42 @@
 # 🔐 Cybersecurity Journey
 
-Portfolio y bitácora de mi camino hacia ciberseguridad (perfil SOC/defensivo/cloud security), con el objetivo de trabajar en remoto como nómada digital.
+Portfolio and log of my path into cybersecurity (SOC / defensive / cloud security), with the goal of working remotely.
 
-**Fondo:** soporte TI (Active Directory, VPN, 2FA, redes) → full-stack dev (PHP, Oracle APEX, SQL, JS) → ciberseguridad.
+**Background:** IT support (Active Directory, VPN, 2FA, networking) → full stack development (PHP, Oracle APEX, SQL, JavaScript) → cybersecurity.
 
-> 📬 Contacto: ver perfil de GitHub.
+> 📬 Contact: see my GitHub profile.
 
 ---
 
-## 📍 Dónde estoy ahora mismo
+## 📍 Where I am now
 
-Ver [ROADMAP.md](ROADMAP.md) para el plan completo de 18 meses (certificaciones + hitos).
+See [ROADMAP.md](ROADMAP.md) (in Spanish) for the full 18-month plan and [CERTIFICATIONS.md](CERTIFICATIONS.md) for what is done.
 
-| Fase | Estado |
+| Stage | Status |
 |---|---|
-| Inglés (3h/día, objetivo B2+) | 🟡 En marcha |
-| Fundamentos (Google Cert / TryHackMe Pre Security) | ⬜ No empezado |
-| CompTIA Security+ | ⬜ No empezado |
-| Especialización (eJPT / BTL1 / Cloud Security) | ⬜ No empezado |
-| Home lab (GOAD) | ⬜ No empezado |
-| CTFs | ⬜ No empezado |
-
-**Incorporación al puesto prevista:** 1-6 de enero.
+| English (3h/day, target B2+) | 🟡 In progress |
+| Fundamentals (Google Cybersecurity Certificate, then TryHackMe) | 🟡 In progress |
+| CompTIA Security+ | ⬜ Not started |
+| Specialisation (eJPT / BTL1 / Cloud Security) | ⬜ Not started |
+| Home lab (GOAD) | ⬜ Not started |
+| CTFs | ⬜ Not started |
 
 ---
 
-## 📂 Estructura de este repo
+## 📂 Repository layout
 
 ```
-├── ROADMAP.md              # Plan de certificaciones y cronograma
-├── CERTIFICATIONS.md       # Checklist y evidencias de cada certificación
+├── ROADMAP.md              # Certification plan and timeline
+├── CERTIFICATIONS.md       # Checklist and proof for each certification
 ├── writeups/
-│   ├── TEMPLATE.md         # Plantilla para cada write-up
-│   ├── thm/                # Write-ups de TryHackMe
-│   └── htb/                # Write-ups de HackTheBox
-├── homelab/                # Documentación del laboratorio casero (GOAD, AD vulnerable)
-├── ctf/                    # Escritos de CTFs puntuales (CTFtime)
-└── scripts/                # Herramientas propias (Python) — scanners, parsers, etc.
+│   ├── TEMPLATE.md         # Template for each write-up
+│   ├── thm/                # TryHackMe write-ups
+│   └── htb/                # HackTheBox write-ups
+├── homelab/                # Home lab notes (GOAD, vulnerable AD)
+├── ctf/                    # CTF write-ups (CTFtime)
+└── scripts/                # My own Python tools: scanners, parsers, etc.
 ```
 
-## 🎯 Objetivo
-Conseguir en 12-18 meses un puesto junior de ciberseguridad (SOC Analyst / Security Specialist) **100% remoto**, apoyado en certificaciones reconocidas internacionalmente y evidencia práctica documentada aquí.
+## 🎯 Goal
+
+A junior cybersecurity role (SOC Analyst / Security Specialist), **fully remote**, within 12-18 months, backed by recognised certifications and hands-on work documented here.
