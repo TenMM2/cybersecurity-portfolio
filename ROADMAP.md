@@ -1,60 +1,58 @@
-# 🗺️ Roadmap — 18 meses hacia ciberseguridad remota
+# 🗺️ Roadmap — 18 months to remote cybersecurity
 
-> Actualiza las fechas reales al ir completando cada hito. Marca [x] cuando termines algo.
+> Update the real dates as each milestone is completed. Mark [x] when something is done.
 
-**Fecha clave:** incorporación al puesto prevista entre el **1 y el 6 de enero** (2027). Las Fases 1-2 de abajo son el objetivo a cubrir *antes* de esa fecha o en paralelo a los primeros meses del puesto.
+## 🌍 Parallel track — English (already running, 3h/day)
+English is as critical as certifications for international remote work: most digital nomad job ads ask for B2+ at least.
+- [ ] Current level assessed (online Cambridge/EF style test, note the result here)
+- [ ] Goal: a solid B2 before applying to international remote jobs (~month 6-9)
+- [ ] Practise security vocabulary in English (TryHackMe and Security+ courses already help with this for free)
+- [ ] Optional formal certificate (EF SET is free, or Cambridge/IELTS if an employer asks for it)
 
-## 🌍 Pista paralela — Inglés (en marcha ya, 3h/día)
-El inglés es tan crítico como las certificaciones para trabajo remoto internacional — la mayoría de ofertas nómadas lo piden B2+ mínimo.
-- [ ] Nivel actual evaluado (test online tipo Cambridge/EF — anota el resultado aquí)
-- [ ] Objetivo: B2 sólido antes de aplicar a puestos remotos internacionales (~mes 6-9)
-- [ ] Practicar específicamente vocabulario técnico de seguridad en inglés (los cursos de TryHackMe/Security+ ya ayudan con esto de forma gratuita)
-- [ ] Certificación formal opcional (EF SET gratis, o Cambridge/IELTS si un empleador la pide)
-
-## Fase 1 — Fundamentos (Mes 1-3, objetivo: antes/justo al empezar en enero)
+## Phase 1 — Fundamentals (Months 1-3)
 - [ ] Google Cybersecurity Certificate (Coursera)
-- [ ] TryHackMe — ruta "Pre Security"
-- [ ] TryHackMe — ruta "Cyber Security 101"
-- [ ] Primeros 3 write-ups subidos en `writeups/thm/`
-- [x] Repo de GitHub activo y README actualizado
+- [ ] TryHackMe — "Pre Security" path
+- [ ] TryHackMe — "Cyber Security 101" path
+- [ ] First 3 write-ups published in `writeups/thm/`
+- [x] GitHub repository active and README up to date
 
-## Fase 2 — Certificación clave (Mes 3-6)
-- [ ] Estudio CompTIA Security+ (libro/curso + práctica)
-- [ ] Examen CompTIA Security+ aprobado
-- [ ] Subir evidencia en [CERTIFICATIONS.md](CERTIFICATIONS.md)
+## Phase 2 — Key certification (Months 3-6)
+- [ ] Study for CompTIA Security+ (book/course + practice)
+- [ ] Pass the CompTIA Security+ exam
+- [ ] Add proof to [CERTIFICATIONS.md](CERTIFICATIONS.md)
 
-## Fase 3 — Especialización (Mes 6-12)
-Elegir UNA rama según intereses tras la Fase 2:
+## Phase 3 — Specialisation (Months 6-12)
+Pick ONE track, based on interests after Phase 2:
 
-**Opción A — Ofensivo (pentesting)**
+**Option A — Offensive (pentesting)**
 - [ ] eJPT
-- [ ] 10+ máquinas en HackTheBox con write-up documentado
-- [ ] Participar en 2-3 CTFs (CTFtime.org)
+- [ ] 10+ HackTheBox machines with documented write-ups
+- [ ] Take part in 2-3 CTFs (CTFtime.org)
 
-**Opción B — Defensivo (SOC / Blue Team)**
+**Option B — Defensive (SOC / Blue Team)**
 - [ ] Blue Team Level 1 (BTL1)
-- [ ] Splunk Fundamentals (gratis)
-- [ ] Montar un SIEM casero (Wazuh) y documentarlo
+- [ ] Splunk Fundamentals (free)
+- [ ] Build a home SIEM (Wazuh) and document it
 
-**Opción C — Cloud Security**
+**Option C — Cloud Security**
 - [ ] AWS Certified Cloud Practitioner
-- [ ] AWS Security Specialty (o AZ-500 si usas Azure)
-- [ ] Proyecto: asegurar una infraestructura cloud de juguete (IAM, VPC, logging)
+- [ ] AWS Security Specialty (or AZ-500 for Azure)
+- [ ] Project: secure a toy cloud infrastructure (IAM, VPC, logging)
 
-## Fase 4 — Home lab y evidencia práctica (en paralelo, Mes 6-12)
-- [ ] Montar [GOAD (Game of Active Directory)](https://github.com/Orange-Cyberdefense/GOAD) en local
-- [ ] Documentar 3 ataques + mitigaciones en `homelab/`
-- [x] Publicar al menos 1 script propio en `scripts/` (ej. escáner de puertos en Python)
+## Phase 4 — Home lab and hands-on evidence (in parallel, Months 6-12)
+- [ ] Set up [GOAD (Game of Active Directory)](https://github.com/Orange-Cyberdefense/GOAD) locally
+- [ ] Document 3 attacks and their mitigations in `homelab/`
+- [x] Publish at least 1 script of my own in `scripts/` (e.g. a Python port scanner)
 
-## Fase 5 — Búsqueda activa (Mes 12-18)
-- [ ] CV actualizado con certificaciones + portfolio
-- [ ] Perfil LinkedIn optimizado (ciberseguridad como foco)
-- [ ] Aplicar a puestos junior 100% remotos (SOC Analyst / Security Specialist / Cloud Security Junior)
-- [ ] Objetivo: primer contrato remoto internacional
+## Phase 5 — Active job search (Months 12-18)
+- [ ] CV updated with certifications and portfolio
+- [ ] LinkedIn profile focused on cybersecurity
+- [ ] Apply to fully remote junior roles (SOC Analyst / Security Specialist / Junior Cloud Security)
+- [ ] Goal: first international remote contract
 
 ---
 
-## Recursos clave
+## Key resources
 - [TryHackMe](https://tryhackme.com)
 - [HackTheBox](https://www.hackthebox.com)
 - [CTFtime](https://ctftime.org)

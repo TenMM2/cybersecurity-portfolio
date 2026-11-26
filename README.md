@@ -10,7 +10,7 @@ Portfolio and log of my path into cybersecurity (SOC / defensive / cloud securit
 
 ## 📍 Where I am now
 
-See [ROADMAP.md](ROADMAP.md) (in Spanish) for the full 18-month plan and [CERTIFICATIONS.md](CERTIFICATIONS.md) for what is done.
+See [ROADMAP.md](ROADMAP.md) for the full 18-month plan and [CERTIFICATIONS.md](CERTIFICATIONS.md) for what is done.
 
 | Stage | Status |
 |---|---|
