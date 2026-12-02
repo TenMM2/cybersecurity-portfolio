@@ -10,15 +10,15 @@ const ARC_RADIUS = 5
 const ARC_ANGLES = [-40, -13, 13, 40].map((degrees) => MathUtils.degToRad(degrees))
 
 /** Project panels sit on a gentle semicircle and face its centre. */
-export const PROJECT_SLOTS = ARC_ANGLES.map((angle) => ({
-  position: [ARC_RADIUS * Math.sin(angle), 1.75, -ARC_RADIUS * Math.cos(angle)] as Vec3,
+export const PROJECT_SLOTS = ARC_ANGLES.map((angle, index) => ({
+  position: [ARC_RADIUS * Math.sin(angle), index % 2 === 0 ? 1.55 : 2.1, -ARC_RADIUS * Math.cos(angle)] as Vec3,
   rotationY: -angle,
 }))
 
 export const HERO_POSITION: Vec3 = [0, 3.75, -5.6]
 export const CONTACT_POSITION: Vec3 = [-6.2, 1.55, -1.6]
 export const CONTACT_ROTATION_Y = 0.6
-export const CLUSTER_POSITION: Vec3 = [5.8, 2.3, -1.6]
+export const CLUSTER_POSITION: Vec3 = [5.8, 2.75, -1.6]
 export const WORKFLOW_POSITION: Vec3 = [5.8, 0.8, -1.6]
 export const WORKFLOW_ROTATION_Y = -0.6
 
@@ -32,7 +32,7 @@ interface Framing {
 }
 
 const presets: Record<CameraView, Framing> = {
-  overview: { target: [0, 1.8, -2.2], direction: [0, 0.2, 1], halfWidth: 8.4, halfHeight: 3.2 },
+  overview: { target: [0, 1.2, -2.4], direction: [0, 0.5, 1], halfWidth: 9.4, halfHeight: 3.4 },
   projects: { target: [0, 1.9, -4.3], direction: [0, 0.1, 1], halfWidth: 5.6, halfHeight: 2.6 },
   'ai-pipeline': { target: [5.8, 1.55, -1.6], direction: [-0.56, 0.15, 0.83], halfWidth: 2.3, halfHeight: 2.3 },
   contact: { target: [-6.2, 1.55, -1.6], direction: [0.56, 0.12, 0.83], halfWidth: 1.3, halfHeight: 1 },
@@ -58,5 +58,5 @@ export function getCameraGoal(view: CameraView, focusedProject: number | null, a
   return { target, position }
 }
 
-export const START_POSITION: Vec3 = [0, 5, 24]
+export const START_POSITION: Vec3 = [0, 10, 26]
 export const START_TARGET: Vec3 = presets.overview.target

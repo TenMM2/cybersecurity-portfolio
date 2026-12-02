@@ -56,7 +56,7 @@ export function CameraRig({ reducedMotion }: { reducedMotion: boolean }) {
       enablePan={false}
       minDistance={2.5}
       maxDistance={45}
-      minPolarAngle={0.9}
+      minPolarAngle={0.6}
       maxPolarAngle={1.65}
       minAzimuthAngle={-1.1}
       maxAzimuthAngle={1.1}

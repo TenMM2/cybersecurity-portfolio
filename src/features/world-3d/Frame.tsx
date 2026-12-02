@@ -1,8 +1,18 @@
 const THICKNESS = 0.014
 const DEPTH = 0.04
 
-/** Thin metallic frame around a panel; lights up when the panel is hovered or focused. */
-export function Frame({ width, height, highlighted }: { width: number; height: number; highlighted: boolean }) {
+/** Thin frame around a panel; glows in the module colour when the panel is hovered or focused. */
+export function Frame({
+  width,
+  height,
+  highlighted,
+  color,
+}: {
+  width: number
+  height: number
+  highlighted: boolean
+  color: string
+}) {
   const bars: { position: [number, number, number]; size: [number, number, number] }[] = [
     { position: [0, height / 2, 0], size: [width + THICKNESS, THICKNESS, DEPTH] },
     { position: [0, -height / 2, 0], size: [width + THICKNESS, THICKNESS, DEPTH] },
@@ -16,11 +26,11 @@ export function Frame({ width, height, highlighted }: { width: number; height: n
         <mesh key={position.join()} position={position}>
           <boxGeometry args={size} />
           <meshStandardMaterial
-            color="#a1a1aa"
-            metalness={1}
-            roughness={0.3}
-            emissive="#38bdf8"
-            emissiveIntensity={highlighted ? 0.55 : 0}
+            color={highlighted ? color : '#cbd5e1'}
+            metalness={0.2}
+            roughness={0.35}
+            emissive={color}
+            emissiveIntensity={highlighted ? 0.45 : 0}
           />
         </mesh>
       ))}
