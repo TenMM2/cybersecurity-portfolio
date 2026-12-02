@@ -1,0 +1,377 @@
+import type { Lang } from '../store/usePortfolioStore'
+
+export const GITHUB_URL = 'https://github.com/TenMM2'
+export const LINKEDIN_URL = 'https://www.linkedin.com/in/sa%C3%BAl-l%C3%A1zaro-casterad-349266211/'
+export const EMAIL = 'saullazarocasterad@gmail.com'
+
+export interface Metric {
+  value: string
+  label: string
+  detail: string
+}
+
+export interface ExperienceEntry {
+  role: string
+  organization: string
+  period: string
+  highlights: string[]
+}
+
+export interface Project {
+  title: string
+  category: string
+  impact: string
+  description: string
+  stack: string[]
+  /** `null` for private or internal work with no public link. */
+  link: { href: string } | null
+}
+
+export interface WorkflowStep {
+  title: string
+  description: string
+}
+
+export interface Content {
+  newTab: string
+  nav: {
+    label: string
+    experience: string
+    projects: string
+    workflow: string
+    contact: string
+    languageToggle: string
+    workspace: string
+    skipToContent: string
+  }
+  hero: {
+    eyebrow: string
+    title: string
+    description: string
+    primaryCta: string
+    secondaryCta: string
+  }
+  metricsTitle: string
+  metrics: [Metric, Metric, Metric]
+  experience: { title: string; entries: [ExperienceEntry, ExperienceEntry, ExperienceEntry] }
+  projects: {
+    title: string
+    viewRepository: string
+    viewProfile: string
+    privateBadge: string
+    items: [Project, Project, Project, Project]
+  }
+  workflow: {
+    title: string
+    intro: string
+    steps: [WorkflowStep, WorkflowStep, WorkflowStep]
+  }
+  footer: { title: string; email: string }
+  workspace: { title: string; description: string; exit: string }
+}
+
+const stacks = {
+  incidents: ['TypeScript', 'React', 'Next.js', 'Supabase', 'Vitest', 'Playwright'],
+  procurement: ['TypeScript', 'React', 'PostgreSQL', 'REST APIs', 'PWA'],
+  records: ['JavaScript', 'Firebase', 'Cloud Functions', 'Vite', 'Playwright'],
+  habits: ['React', 'TypeScript', 'Electron', 'PWA', 'Tailwind CSS'],
+}
+
+const links = {
+  incidents: { href: `${GITHUB_URL}/incidencias-app` },
+  procurement: { href: GITHUB_URL },
+  records: null,
+  habits: { href: `${GITHUB_URL}/habit-workspace` },
+}
+
+const en: Content = {
+  newTab: '(opens in a new tab)',
+  nav: {
+    label: 'Main',
+    experience: 'Experience',
+    projects: 'Projects',
+    workflow: 'Workflow',
+    contact: 'Contact',
+    languageToggle: 'Cambiar a español',
+    workspace: '3D Workspace',
+    skipToContent: 'Skip to content',
+  },
+  hero: {
+    eyebrow: 'Full-Stack Developer & AI Automation Engineer',
+    title: 'Internal platforms that teams can rely on.',
+    description:
+      'I design and build internal production platforms and automated data pipelines, backed by test-driven engineering so that every release can be verified.',
+    primaryCta: 'View selected projects',
+    secondaryCta: 'GitHub profile',
+  },
+  metricsTitle: 'Key metrics',
+  metrics: [
+    {
+      value: '1,047+',
+      label: 'Automated Tests',
+      detail: '841 unit and 206 end-to-end tests on the incident platform',
+    },
+    {
+      value: '1,248',
+      label: 'Records Automated',
+      detail: 'Pupil records compiled by script into an official statistical return',
+    },
+    {
+      value: '10 Yrs',
+      label: 'Historical Data Synced',
+      detail: 'Academic grade history, 2016–2026',
+    },
+  ],
+  experience: {
+    title: 'Experience',
+    entries: [
+      {
+        role: 'Full-Stack Developer & Automation Engineer',
+        organization: 'International Education Institution (Spain)',
+        period: '2026 – Present',
+        highlights: [
+          'Bilingual academic records and certificates, integrating iSAMS, Unifrog, CIE and Edexcel data.',
+          'Multi-currency (EUR, GBP, USD) procurement and approval platform.',
+          'Automated financial and statistical reporting with Google Apps Script and SQL.',
+        ],
+      },
+      {
+        role: 'Deskside Support Engineer I',
+        organization: 'Grupo Solutio',
+        period: 'Jul 2025 – Sep 2026',
+        highlights: [
+          'On-site user support and incident diagnosis at client premises, including the deployment of hybrid devices for the Renove refresh project.',
+          'Incident management with the GLPI and Faro ticketing systems.',
+          'Active Directory, VPN, 2FA, Office 365, OneDrive, and network cabling and patching.',
+        ],
+      },
+      {
+        role: 'Full-Stack & AI Systems Builder',
+        organization: 'Independent & Open Source (GitHub: TenMM2)',
+        period: '2024 – Present',
+        highlights: [
+          'Incident management application deployed on Vercel, covered by 841 unit and 206 end-to-end tests.',
+          'Cross-platform applications delivered as web, PWA and Electron builds.',
+        ],
+      },
+    ],
+  },
+  projects: {
+    title: 'Selected projects',
+    viewRepository: 'View repository',
+    viewProfile: 'GitHub profile',
+    privateBadge: 'Private / Internal',
+    items: [
+      {
+        title: 'Incident Management & SLA Platform',
+        category: 'IT Operations',
+        impact: '1,047 automated tests',
+        description:
+          'Helpdesk for logging and tracking incidents against service levels, built with a three-agent Claude Code team and verified with unit and browser tests.',
+        stack: stacks.incidents,
+        link: links.incidents,
+      },
+      {
+        title: 'Multi-Division Procurement & Budget Engine',
+        category: 'Financial Operations',
+        impact: '3 currencies: EUR, GBP, USD',
+        description:
+          'Budgets, purchase orders and invoices with role-based approvals and business rules enforced in the database.',
+        stack: stacks.procurement,
+        link: links.procurement,
+      },
+      {
+        title: 'Academic Records & Bilingual Certification System',
+        category: 'Education Data',
+        impact: '10 years of grade history',
+        description:
+          'Brings pupil academic records together from the school information system and produces bilingual certificates, with role-based access.',
+        stack: stacks.records,
+        link: links.records,
+      },
+      {
+        title: 'HabitWorkspace Cross-Platform Suite',
+        category: 'Productivity',
+        impact: 'Web, PWA and desktop',
+        description:
+          'Local-first habit tracking workspace with offline support, an AI assistant and a Windows desktop build.',
+        stack: stacks.habits,
+        link: links.habits,
+      },
+    ],
+  },
+  workflow: {
+    title: 'AI-native engineering workflow',
+    intro: 'AI agents accelerate delivery; specifications and tests decide what ships.',
+    steps: [
+      {
+        title: 'Architecture Spec',
+        description: 'Define scope, data model, access rules and acceptance criteria before any code is written.',
+      },
+      {
+        title: 'Multi-Agent Execution',
+        description: 'Specialised agents implement and review work in separate roles against that specification.',
+      },
+      {
+        title: 'Automated Verification',
+        description: 'Type checks, linting, unit and end-to-end tests confirm behaviour before release.',
+      },
+    ],
+  },
+  footer: {
+    title: 'Contact',
+    email: 'Email',
+  },
+  workspace: {
+    title: '3D Workspace',
+    description: 'The interactive scene is being prepared.',
+    exit: 'Exit 3D',
+  },
+}
+
+const es: Content = {
+  newTab: '(se abre en una pestaña nueva)',
+  nav: {
+    label: 'Principal',
+    experience: 'Experiencia',
+    projects: 'Proyectos',
+    workflow: 'Metodología',
+    contact: 'Contacto',
+    languageToggle: 'Switch to English',
+    workspace: 'Espacio 3D',
+    skipToContent: 'Saltar al contenido',
+  },
+  hero: {
+    eyebrow: 'Desarrollador Full-Stack e Ingeniero de Automatización con IA',
+    title: 'Plataformas internas en las que los equipos pueden confiar.',
+    description:
+      'Diseño y desarrollo plataformas internas en producción y flujos de datos automatizados, respaldados por ingeniería basada en pruebas para que cada entrega se pueda verificar.',
+    primaryCta: 'Ver proyectos destacados',
+    secondaryCta: 'Perfil de GitHub',
+  },
+  metricsTitle: 'Cifras clave',
+  metrics: [
+    {
+      value: '1.047+',
+      label: 'Pruebas automatizadas',
+      detail: '841 unitarias y 206 de extremo a extremo en la plataforma de incidencias',
+    },
+    {
+      value: '1.248',
+      label: 'Registros automatizados',
+      detail: 'Fichas de alumnado volcadas por script en un cuestionario estadístico oficial',
+    },
+    {
+      value: '10 años',
+      label: 'Datos históricos sincronizados',
+      detail: 'Historial de calificaciones académicas, 2016–2026',
+    },
+  ],
+  experience: {
+    title: 'Experiencia',
+    entries: [
+      {
+        role: 'Desarrollador Full-Stack e Ingeniero de Automatización',
+        organization: 'Institución educativa internacional (España)',
+        period: '2026 – Actualidad',
+        highlights: [
+          'Expedientes académicos y certificados bilingües con integración de datos de iSAMS, Unifrog, CIE y Edexcel.',
+          'Plataforma de compras y aprobaciones en varias divisas (EUR, GBP, USD).',
+          'Informes financieros y estadísticos automatizados con Google Apps Script y SQL.',
+        ],
+      },
+      {
+        role: 'Deskside Support Engineer I',
+        organization: 'Grupo Solutio',
+        period: 'Jul. 2025 – sept. 2026',
+        highlights: [
+          'Soporte presencial a usuarios en las sedes del cliente y diagnóstico de incidencias, con despliegue de equipos híbridos en el Proyecto Renove.',
+          'Gestión de incidencias con los sistemas de tickets GLPI y Faro.',
+          'Active Directory, VPN, 2FA, Office 365, OneDrive, y cableado y parcheado de red.',
+        ],
+      },
+      {
+        role: 'Desarrollador de sistemas Full-Stack e IA',
+        organization: 'Proyectos independientes y código abierto (GitHub: TenMM2)',
+        period: '2024 – Actualidad',
+        highlights: [
+          'Aplicación de gestión de incidencias desplegada en Vercel, cubierta por 841 pruebas unitarias y 206 de extremo a extremo.',
+          'Aplicaciones multiplataforma entregadas como web, PWA y escritorio con Electron.',
+        ],
+      },
+    ],
+  },
+  projects: {
+    title: 'Proyectos destacados',
+    viewRepository: 'Ver repositorio',
+    viewProfile: 'Perfil de GitHub',
+    privateBadge: 'Privado / Interno',
+    items: [
+      {
+        title: 'Plataforma de gestión de incidencias y SLA',
+        category: 'Operaciones de TI',
+        impact: '1.047 pruebas automatizadas',
+        description:
+          'Mesa de ayuda para registrar y seguir incidencias según niveles de servicio, construida con un equipo de tres agentes de Claude Code y verificada con pruebas unitarias y de navegador.',
+        stack: stacks.incidents,
+        link: links.incidents,
+      },
+      {
+        title: 'Motor de compras y presupuestos multidivisión',
+        category: 'Operaciones financieras',
+        impact: '3 divisas: EUR, GBP, USD',
+        description:
+          'Presupuestos, pedidos y facturas con aprobaciones por rol y reglas de negocio aplicadas en la base de datos.',
+        stack: stacks.procurement,
+        link: links.procurement,
+      },
+      {
+        title: 'Sistema de expedientes académicos y certificación bilingüe',
+        category: 'Datos educativos',
+        impact: '10 años de historial de notas',
+        description:
+          'Reúne los expedientes del alumnado desde el sistema de gestión del centro y genera certificados bilingües, con acceso por roles.',
+        stack: stacks.records,
+        link: links.records,
+      },
+      {
+        title: 'Suite multiplataforma HabitWorkspace',
+        category: 'Productividad',
+        impact: 'Web, PWA y escritorio',
+        description:
+          'Espacio de seguimiento de hábitos con datos locales, funcionamiento sin conexión, asistente de IA y versión de escritorio para Windows.',
+        stack: stacks.habits,
+        link: links.habits,
+      },
+    ],
+  },
+  workflow: {
+    title: 'Metodología de ingeniería nativa en IA',
+    intro: 'Los agentes de IA aceleran la entrega; las especificaciones y las pruebas deciden qué se publica.',
+    steps: [
+      {
+        title: 'Especificación de arquitectura',
+        description: 'Definir alcance, modelo de datos, permisos y criterios de aceptación antes de escribir código.',
+      },
+      {
+        title: 'Ejecución multiagente',
+        description: 'Agentes especializados implementan y revisan con roles separados según esa especificación.',
+      },
+      {
+        title: 'Verificación automatizada',
+        description: 'Tipado, análisis estático y pruebas unitarias y de extremo a extremo confirman el comportamiento antes de publicar.',
+      },
+    ],
+  },
+  footer: {
+    title: 'Contacto',
+    email: 'Correo',
+  },
+  workspace: {
+    title: 'Espacio 3D',
+    description: 'La escena interactiva está en preparación.',
+    exit: 'Salir de 3D',
+  },
+}
+
+export const content: Record<Lang, Content> = { en, es }

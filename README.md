@@ -1,42 +1,32 @@
-# 🔐 Cybersecurity Journey
+# React + TypeScript + Vite
 
-Portfolio and log of my path into cybersecurity (SOC / defensive / cloud security), with the goal of working remotely.
+This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
-**Background:** IT support (Active Directory, VPN, 2FA, networking) → full stack development (PHP, Oracle APEX, SQL, JavaScript) → cybersecurity.
+Currently, two official plugins are available:
 
-> 📬 Contact: see my GitHub profile.
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
----
+## React Compiler
 
-## 📍 Where I am now
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-See [ROADMAP.md](ROADMAP.md) for the full 18-month plan and [CERTIFICATIONS.md](CERTIFICATIONS.md) for what is done.
+## Expanding the Oxlint configuration
 
-| Stage | Status |
-|---|---|
-| English (3h/day, target B2+) | 🟡 In progress |
-| Fundamentals (Google Cybersecurity Certificate, then TryHackMe) | 🟡 In progress |
-| CompTIA Security+ | ⬜ Not started |
-| Specialisation (eJPT / BTL1 / Cloud Security) | ⬜ Not started |
-| Home lab (GOAD) | ⬜ Not started |
-| CTFs | ⬜ Not started |
+If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
 
----
-
-## 📂 Repository layout
-
-```
-├── ROADMAP.md              # Certification plan and timeline
-├── CERTIFICATIONS.md       # Checklist and proof for each certification
-├── writeups/
-│   ├── TEMPLATE.md         # Template for each write-up
-│   ├── thm/                # TryHackMe write-ups
-│   └── htb/                # HackTheBox write-ups
-├── homelab/                # Home lab notes (GOAD, vulnerable AD)
-├── ctf/                    # CTF write-ups (CTFtime)
-└── scripts/                # My own Python tools: scanners, parsers, etc.
+```json
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "oxc"],
+  "options": {
+    "typeAware": true
+  },
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/only-export-components": ["warn", { "allowConstantExport": true }]
+  }
+}
 ```
 
-## 🎯 Goal
-
-A junior cybersecurity role (SOC Analyst / Security Specialist), **fully remote**, within 12-18 months, backed by recognised certifications and hands-on work documented here.
+See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
