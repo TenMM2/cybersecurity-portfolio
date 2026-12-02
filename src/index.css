@@ -1,11 +1,79 @@
 @import 'tailwindcss';
 
+/* Semantic colours. Components use these names, so a theme is just a set of values. */
+@theme inline {
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-card-hover: var(--card-hover);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-solid: var(--accent-solid);
+  --color-on-accent: var(--on-accent);
+  --shadow-card: var(--card-shadow);
+}
+
+/* Dark: deep midnight slate. It is also the scope forced on the 3D scene. */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --page: #0a0f1d;
+  --card: rgb(15 23 42 / 0.6);
+  --card-hover: rgb(30 41 59 / 0.6);
+  --line: rgb(30 41 59 / 0.8);
+  --line-strong: #475569;
+  --fg: #f1f5f9;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-solid: #38bdf8;
+  --on-accent: #0a0f1d;
+  --card-shadow: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 12px 32px -16px rgb(0 0 0 / 0.6);
+  --glow-a: rgb(99 102 241 / 0.24);
+  --glow-b: rgb(56 189 248 / 0.16);
+}
+
+/* Light: crisp corporate. Accent colours are darkened to keep text contrast above 4.5:1. */
+[data-theme='light'] {
+  color-scheme: light;
+  --page: #f8fafc;
+  --card: #ffffff;
+  --card-hover: #f1f5f9;
+  --line: #e2e8f0;
+  --line-strong: #94a3b8;
+  --fg: #0f172a;
+  --muted: #475569;
+  --accent: #0369a1;
+  --accent-solid: #0369a1;
+  --on-accent: #ffffff;
+  --card-shadow: 0 1px 2px rgb(15 23 42 / 0.05), 0 8px 24px -12px rgb(15 23 42 / 0.12);
+  --glow-a: rgb(99 102 241 / 0.12);
+  --glow-b: rgb(14 165 233 / 0.14);
+}
+
 @layer base {
-  :root {
-    color-scheme: dark;
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 
   body {
-    @apply bg-zinc-950 text-zinc-100 antialiased;
+    @apply bg-page text-fg antialiased;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
   }
+}
+
+/* Soft indigo and sky glows behind the hero. */
+.hero-glow {
+  background:
+    radial-gradient(60% 55% at 15% 0%, var(--glow-a), transparent 70%),
+    radial-gradient(50% 50% at 88% 18%, var(--glow-b), transparent 70%);
 }

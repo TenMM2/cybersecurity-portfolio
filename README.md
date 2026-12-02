@@ -4,6 +4,7 @@ Personal portfolio of **Saúl**, Full-Stack Developer & AI Automation Engineer. 
 
 ## Highlights
 
+- **Light and dark themes.** A toggle in the navbar switches between a midnight-slate dark theme (the default) and a crisp light one. The choice is remembered and applied before first paint, so there is no flash. The 3D scene always stays dark.
 - **Bilingual, instantly.** English by default with an EN / ES toggle. Both languages live in typed dictionaries, so a missing translation fails the build.
 - **Two ways to browse.** A standard, accessible page, and a 3D gallery with the projects floating in a semicircle, an AI-workflow node cluster, four camera presets (overview, projects, AI pipeline, contact), click-to-focus on any panel and constrained orbit controls.
 - **3D stays out of the way.** The scene is loaded on demand with `React.lazy`; the initial bundle does not include Three.js. If WebGL is unavailable or the scene fails to load, visitors get a clear message and a way back to the standard page.
@@ -17,7 +18,7 @@ Personal portfolio of **Saúl**, Full-Stack Developer & AI Automation Engineer. 
 | UI | React 19, TypeScript |
 | Build | Vite, Oxlint |
 | Styling | Tailwind CSS v4 |
-| State | Zustand (language, 2D/3D mode, active camera) |
+| State | Zustand (language, theme, 2D/3D mode, active camera) |
 | 3D | three, @react-three/fiber, @react-three/drei |
 | Icons | lucide-react |
 
@@ -37,7 +38,7 @@ npm run lint      # run Oxlint
 
 ```
 src/
-├── App.tsx                    # 2D page, navigation and 3D loading/error states
+├── App.tsx                    # 2D page (hero, experience, education, projects), theme toggle, 3D loading/error states
 ├── components/                # Shared UI: language toggle, error boundary, styles
 ├── features/world-3d/         # Lazy-loaded 3D scene
 │   ├── WorkspaceScene.tsx     # Canvas, studio lighting, floor grid and scene layout
