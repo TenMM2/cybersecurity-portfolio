@@ -1,76 +1,62 @@
-import { Html } from '@react-three/drei'
-import { useContext, type ReactNode, type RefObject } from 'react'
 import { textLink } from '../../components/styles'
-import { EMAIL, GITHUB_URL, LINKEDIN_URL, type Content } from '../../i18n/content'
-import { PANEL_UNITS_PER_PIXEL, SCREEN_PIXELS } from './dimensions'
-import { PanelLayerContext } from './panelLayer'
+import { EMAIL, GITHUB_URL, LINKEDIN_URL, type Content, type Project } from '../../i18n/content'
 
-/** HTML placed in the 3D scene, sized in CSS pixels. */
-function Panel({ children, interactive = false }: { children: ReactNode; interactive?: boolean }) {
-  const layer = useContext(PanelLayerContext)
-
+export function ProjectContent({ project }: { project: Project }) {
   return (
-    <Html
-      portal={(layer ?? undefined) as RefObject<HTMLElement> | undefined}
-      transform
-      distanceFactor={PANEL_UNITS_PER_PIXEL * 400}
-      zIndexRange={[10, 0]}
-      pointerEvents={interactive ? 'auto' : 'none'}
-    >
-      {children}
-    </Html>
+    <div className="flex h-full flex-col p-5">
+      <p className="text-[11px] font-medium tracking-widest text-zinc-400 uppercase">{project.category}</p>
+      <h2 className="mt-1.5 text-xl leading-tight font-semibold">{project.title}</h2>
+      <p className="mt-1.5 text-sm font-medium text-sky-400">{project.impact}</p>
+      <p className="mt-2 text-[13px] leading-snug text-zinc-300">{project.description}</p>
+      <ul className="mt-auto flex flex-wrap gap-1.5 pt-3">
+        {project.stack.map((tag) => (
+          <li key={tag} className="rounded border border-white/10 px-1.5 py-0.5 text-[11px] text-zinc-300">
+            {tag}
+          </li>
+        ))}
+      </ul>
+    </div>
   )
 }
 
-export function MonitorPanel({ t }: { t: Content }) {
+export function HeroContent({ t }: { t: Content }) {
   return (
-    <Panel>
-      <div style={SCREEN_PIXELS} className="flex flex-col gap-4 overflow-hidden bg-zinc-950 p-6 text-zinc-100 select-none">
-        <p className="text-lg font-semibold">
-          Saúl <span className="font-normal text-sky-400">· {t.hero.eyebrow}</span>
-        </p>
-        <ul className="grid grid-cols-3 gap-3">
-          {t.metrics.map((metric) => (
-            <li key={metric.label} className="rounded-lg border border-zinc-800 px-4 py-3">
-              <p className="text-3xl font-semibold text-sky-400 tabular-nums">{metric.value}</p>
-              <p className="text-sm text-zinc-300">{metric.label}</p>
-            </li>
-          ))}
-        </ul>
-        <h2 className="text-sm font-medium tracking-wide text-zinc-400 uppercase">{t.projects.title}</h2>
-        <ul className="grid flex-1 grid-cols-2 gap-3">
-          {t.projects.items.map((project) => (
-            <li key={project.title} className="flex flex-col justify-center rounded-lg border border-zinc-800 bg-zinc-900/60 px-4">
-              <p className="text-xs tracking-wide text-zinc-500 uppercase">{project.category}</p>
-              <p className="mt-1 text-base leading-snug font-semibold">{project.title}</p>
-              <p className="mt-1 text-sm text-sky-400">{project.impact}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </Panel>
+    <div className="flex h-full flex-col justify-center gap-3 px-6">
+      <p className="text-lg font-semibold">
+        Saúl <span className="font-normal text-sky-400">· {t.hero.eyebrow}</span>
+      </p>
+      <ul className="grid grid-cols-3 gap-4">
+        {t.metrics.map((metric) => (
+          <li key={metric.label} className="flex items-baseline gap-2">
+            <span className="text-3xl font-semibold text-sky-400 tabular-nums">{metric.value}</span>
+            <span className="text-sm text-zinc-300">{metric.label}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
   )
 }
 
-export function WorkflowPanel({ t }: { t: Content }) {
+export function WorkflowContent({ t }: { t: Content }) {
   return (
-    <Panel>
-      <div className="w-[480px] rounded-xl border border-zinc-800 bg-zinc-950 p-5 text-zinc-100 select-none">
-        <h2 className="text-lg font-semibold">{t.workflow.title}</h2>
-        <ol className="mt-3 space-y-2">
-          {t.workflow.steps.map((step, index) => (
-            <li key={step.title} className="flex items-baseline gap-3 text-lg">
-              <span className="font-mono text-sm text-sky-400">0{index + 1}</span>
-              {step.title}
-            </li>
-          ))}
-        </ol>
-      </div>
-    </Panel>
+    <div className="p-5">
+      <h2 className="text-base font-semibold">{t.workflow.title}</h2>
+      <ol className="mt-3 space-y-2">
+        {t.workflow.steps.map((step, index) => (
+          <li key={step.title} className="flex gap-3">
+            <span className="pt-0.5 font-mono text-xs text-sky-400">0{index + 1}</span>
+            <div>
+              <p className="text-sm font-medium">{step.title}</p>
+              <p className="text-xs leading-snug text-zinc-400">{step.description}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
   )
 }
 
-export function ContactPanel({ t }: { t: Content }) {
+export function ContactContent({ t }: { t: Content }) {
   const links = [
     [t.footer.email, `mailto:${EMAIL}`],
     ['GitHub', GITHUB_URL],
@@ -78,27 +64,25 @@ export function ContactPanel({ t }: { t: Content }) {
   ]
 
   return (
-    <Panel interactive>
-      <div className="w-[360px] rounded-xl border border-zinc-800 bg-zinc-950 p-6 text-zinc-100">
-        <h2 className="text-2xl font-semibold">{t.footer.title}</h2>
-        <ul className="mt-4 space-y-3">
-          {links.map(([label, href]) => {
-            const external = href.startsWith('http')
-            return (
-              <li key={label}>
-                <a
-                  href={href}
-                  {...(external && { target: '_blank', rel: 'noreferrer' })}
-                  className={`${textLink} !text-lg`}
-                >
-                  {label}
-                  {external && <span className="sr-only">{t.newTab}</span>}
-                </a>
-              </li>
-            )
-          })}
-        </ul>
-      </div>
-    </Panel>
+    <div className="p-6">
+      <h2 className="text-2xl font-semibold">{t.footer.title}</h2>
+      <ul className="mt-4 space-y-3">
+        {links.map(([label, href]) => {
+          const external = href.startsWith('http')
+          return (
+            <li key={label}>
+              <a
+                href={href}
+                {...(external && { target: '_blank', rel: 'noreferrer' })}
+                className={`${textLink} pointer-events-auto !text-lg`}
+              >
+                {label}
+                {external && <span className="sr-only">{t.newTab}</span>}
+              </a>
+            </li>
+          )
+        })}
+      </ul>
+    </div>
   )
 }

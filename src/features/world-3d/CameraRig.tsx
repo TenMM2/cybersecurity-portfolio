@@ -1,68 +1,65 @@
 import { OrbitControls } from '@react-three/drei'
 import { useFrame, useThree } from '@react-three/fiber'
-import { useEffect, useMemo, useRef, type ComponentRef } from 'react'
-import { MathUtils, Vector3 } from 'three'
+import { useEffect, useRef, type ComponentRef } from 'react'
+import type { Vector3 } from 'three'
 import { usePortfolioStore } from '../../store/usePortfolioStore'
-import { FOV, views } from './views'
+import { getCameraGoal, START_TARGET } from './views'
 
-/** Flies the camera to the active preset, then hands control to the visitor. */
+interface Goal {
+  position: Vector3
+  target: Vector3
+}
+
+/**
+ * Flies the camera to a preset only when one is requested, and lets go as soon as it arrives or the
+ * visitor grabs the scene, so orbit, pan-free dragging and zoom are never fought over.
+ */
 export function CameraRig({ reducedMotion }: { reducedMotion: boolean }) {
-  const activeCamera = usePortfolioStore((s) => s.activeCamera)
-  const aspect = useThree((s) => s.size.width / s.size.height)
+  const cameraRequest = usePortfolioStore((s) => s.cameraRequest)
+  const get = useThree((s) => s.get)
   const controls = useRef<ComponentRef<typeof OrbitControls>>(null)
-  const flying = useRef(true)
-
-  const goal = useMemo(() => {
-    const view = views[activeCamera]
-    const tan = Math.tan(MathUtils.degToRad(FOV / 2))
-    const distance = Math.max(view.halfWidth / (tan * aspect), view.halfHeight / tan)
-    const target = new Vector3(...view.target)
-    const position = new Vector3(...view.direction).normalize().multiplyScalar(distance).add(target)
-    return { target, position }
-  }, [activeCamera, aspect])
+  const goal = useRef<Goal | null>(null)
 
   useEffect(() => {
-    flying.current = true
-  }, [goal])
-
-  // Pressing the current preset again returns to it after the visitor has orbited away.
-  useEffect(
-    () =>
-      usePortfolioStore.subscribe((state, previous) => {
-        if (state.lang === previous.lang) flying.current = true
-      }),
-    [],
-  )
+    const { activeCamera, focusedProject } = usePortfolioStore.getState()
+    const { size } = get()
+    goal.current = getCameraGoal(activeCamera, focusedProject, size.width / size.height)
+  }, [cameraRequest, get])
 
   useFrame(({ camera }, delta) => {
     const orbit = controls.current
-    if (!flying.current || !orbit) return
+    const flight = goal.current
+    if (!orbit || !flight) return
 
-    // Frame-rate independent interpolation factor.
+    // Frame-rate independent smoothing.
     const alpha = reducedMotion ? 1 : 1 - Math.exp(-4 * delta)
-    camera.position.lerp(goal.position, alpha)
-    orbit.target.lerp(goal.target, alpha)
+    camera.position.lerp(flight.position, alpha)
+    orbit.target.lerp(flight.target, alpha)
     orbit.update()
 
-    if (camera.position.distanceTo(goal.position) < 0.01 && orbit.target.distanceTo(goal.target) < 0.01) {
-      flying.current = false
+    if (camera.position.distanceTo(flight.position) < 0.004 && orbit.target.distanceTo(flight.target) < 0.004) {
+      // Land exactly on the preset (the remaining gap is a couple of pixels) and hand control back.
+      camera.position.copy(flight.position)
+      orbit.target.copy(flight.target)
+      orbit.update()
+      goal.current = null
     }
   })
 
   return (
     <OrbitControls
       ref={controls}
-      target={views.overview.target}
+      target={START_TARGET}
       onStart={() => {
-        flying.current = false
+        goal.current = null
       }}
       enablePan={false}
       minDistance={2.5}
       maxDistance={45}
-      minPolarAngle={1.05}
-      maxPolarAngle={1.62}
-      minAzimuthAngle={-0.7}
-      maxAzimuthAngle={0.7}
+      minPolarAngle={0.9}
+      maxPolarAngle={1.65}
+      minAzimuthAngle={-1.1}
+      maxAzimuthAngle={1.1}
     />
   )
 }

@@ -1,7 +1,15 @@
-/** World units covered by one CSS pixel of an in-scene HTML panel. */
-export const PANEL_UNITS_PER_PIXEL = 0.0048
+/** World units covered by one design pixel of an in-scene HTML panel. */
+export const UNITS_PER_PIXEL = 0.0055
 
-export const SCREEN_PIXELS = { width: 960, height: 420 }
-export const SCREEN_WIDTH = SCREEN_PIXELS.width * PANEL_UNITS_PER_PIXEL
-export const SCREEN_HEIGHT = SCREEN_PIXELS.height * PANEL_UNITS_PER_PIXEL
-export const DESK_HEIGHT = 0.78
+/**
+ * Panels are rasterised at this multiple of their design size, so text stays sharp when the camera
+ * moves close to them.
+ */
+export const RASTER_SCALE = 3
+
+export type PanelSize = readonly [width: number, height: number]
+
+export const PROJECT_PANEL: PanelSize = [380, 260]
+export const HERO_PANEL: PanelSize = [780, 150]
+export const WORKFLOW_PANEL: PanelSize = [420, 260]
+export const CONTACT_PANEL: PanelSize = [320, 210]
