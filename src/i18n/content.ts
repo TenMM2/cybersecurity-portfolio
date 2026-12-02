@@ -1,4 +1,4 @@
-import type { Lang } from '../store/usePortfolioStore'
+import type { CameraView, Lang } from '../store/usePortfolioStore'
 
 export const GITHUB_URL = 'https://github.com/TenMM2'
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/sa%C3%BAl-l%C3%A1zaro-casterad-349266211/'
@@ -67,7 +67,15 @@ export interface Content {
     steps: [WorkflowStep, WorkflowStep, WorkflowStep]
   }
   footer: { title: string; email: string }
-  workspace: { title: string; description: string; exit: string }
+  workspace: {
+    title: string
+    exit: string
+    loading: string
+    unavailable: string
+    unavailableDetail: string
+    camerasLabel: string
+    cameras: Record<CameraView, string>
+  }
 }
 
 const stacks = {
@@ -224,8 +232,13 @@ const en: Content = {
   },
   workspace: {
     title: '3D Workspace',
-    description: 'The interactive scene is being prepared.',
     exit: 'Exit 3D',
+    loading: 'Loading 3D workspace…',
+    unavailable: '3D view unavailable',
+    unavailableDetail:
+      'This device or browser could not start the 3D scene. All content is available in the standard view.',
+    camerasLabel: 'Camera views',
+    cameras: { overview: 'Overview', projects: 'Projects', 'ai-pipeline': 'AI pipeline', contact: 'Contact' },
   },
 }
 
@@ -369,8 +382,13 @@ const es: Content = {
   },
   workspace: {
     title: 'Espacio 3D',
-    description: 'La escena interactiva está en preparación.',
     exit: 'Salir de 3D',
+    loading: 'Cargando el espacio 3D…',
+    unavailable: 'Vista 3D no disponible',
+    unavailableDetail:
+      'Este dispositivo o navegador no ha podido iniciar la escena 3D. Todo el contenido está disponible en la vista estándar.',
+    camerasLabel: 'Vistas de cámara',
+    cameras: { overview: 'General', projects: 'Proyectos', 'ai-pipeline': 'Flujo IA', contact: 'Contacto' },
   },
 }
 

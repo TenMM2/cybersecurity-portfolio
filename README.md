@@ -1,32 +1,62 @@
-# React + TypeScript + Vite
+# Saúl — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Personal portfolio of **Saúl**, Full-Stack Developer & AI Automation Engineer. It presents selected projects, experience and engineering approach in a formal, minimal dark interface, available in English and Spanish, with an optional interactive 3D workspace.
 
-Currently, two official plugins are available:
+## Highlights
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Bilingual, instantly.** English by default with an EN / ES toggle. Both languages live in typed dictionaries, so a missing translation fails the build.
+- **Two ways to browse.** A standard, accessible page, and a 3D desk scene with four camera presets (overview, projects, AI pipeline, contact) and constrained orbit controls.
+- **3D stays out of the way.** The scene is loaded on demand with `React.lazy`; the initial bundle does not include Three.js. If WebGL is unavailable or the scene fails to load, visitors get a clear message and a way back to the standard page.
+- **Accessible by default.** Semantic landmarks, skip link, visible focus states, labelled controls, links that announce they open a new tab, and reduced-motion support in the 3D scene.
+- **Responsive.** The 2D page adapts from 320 px upwards. The 3D scene works on small screens, but its text is designed for desktop.
 
-## React Compiler
+## Tech stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Area | Tools |
+|---|---|
+| UI | React 19, TypeScript |
+| Build | Vite, Oxlint |
+| Styling | Tailwind CSS v4 |
+| State | Zustand (language, 2D/3D mode, active camera) |
+| 3D | three, @react-three/fiber, @react-three/drei |
+| Icons | lucide-react |
 
-## Expanding the Oxlint configuration
+## Getting started
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+Requires a current Node.js LTS release.
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev       # start the dev server
+npm run build     # type-check and build for production
+npm run preview   # serve the production build locally
+npm run lint      # run Oxlint
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Project structure
+
+```
+src/
+├── App.tsx                    # 2D page, navigation and 3D loading/error states
+├── components/                # Shared UI: language toggle, error boundary, styles
+├── features/world-3d/         # Lazy-loaded 3D scene
+│   ├── WorkspaceScene.tsx     # Canvas, lighting and scene layout
+│   ├── CameraRig.tsx          # Smooth camera presets and orbit limits
+│   ├── Panels.tsx             # HTML panels rendered inside the scene
+│   ├── Furniture.tsx          # Desk and monitor
+│   ├── NodeCluster.tsx        # Node cluster for the AI workflow
+│   ├── Hud.tsx                # Top bar and camera preset buttons
+│   └── views.ts               # Camera preset definitions
+├── i18n/content.ts            # All copy, in English and Spanish
+└── store/usePortfolioStore.ts # Global UI state
+```
+
+## Editing the content
+
+All text, metrics, experience entries and projects live in [`src/i18n/content.ts`](src/i18n/content.ts). Update the `en` and `es` dictionaries together; TypeScript will flag any difference in structure. Both the 2D page and the 3D scene read from the same source.
+
+Some projects are internal or private, so they are shown with a "Private / Internal" badge instead of a repository link.
+
+## Deployment
+
+The build output is a static site in `dist/`, so it can be hosted on any static host (for example GitHub Pages, Vercel or Netlify). If it is served from a sub-path, set `base` in `vite.config.ts`.
