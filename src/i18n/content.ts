@@ -17,6 +17,12 @@ export interface ExperienceEntry {
   highlights: string[]
 }
 
+export interface EducationEntry {
+  degree: string
+  institution: string
+  period: string
+}
+
 export interface Project {
   title: string
   category: string
@@ -39,8 +45,11 @@ export interface Content {
     experience: string
     projects: string
     workflow: string
+    education: string
     contact: string
     languageToggle: string
+    switchToLight: string
+    switchToDark: string
     workspace: string
     skipToContent: string
   }
@@ -54,6 +63,7 @@ export interface Content {
   metricsTitle: string
   metrics: [Metric, Metric, Metric]
   experience: { title: string; entries: [ExperienceEntry, ExperienceEntry, ExperienceEntry] }
+  education: { title: string; entries: EducationEntry[] }
   projects: {
     title: string
     viewRepository: string
@@ -97,10 +107,13 @@ const en: Content = {
   nav: {
     label: 'Main',
     experience: 'Experience',
+    education: 'Education',
     projects: 'Projects',
     workflow: 'Workflow',
     contact: 'Contact',
     languageToggle: 'Cambiar a español',
+    switchToLight: 'Switch to light theme',
+    switchToDark: 'Switch to dark theme',
     workspace: '3D Workspace',
     skipToContent: 'Skip to content',
   },
@@ -125,9 +138,9 @@ const en: Content = {
       detail: 'Pupil records compiled by script into an official statistical return',
     },
     {
-      value: '10 Yrs',
-      label: 'Historical Data Synced',
-      detail: 'Academic grade history, 2016–2026',
+      value: '3',
+      label: 'Delivery Targets',
+      detail: 'Web, PWA and desktop builds of HabitWorkspace',
     },
   ],
   experience: {
@@ -161,6 +174,21 @@ const en: Content = {
           'Incident management application deployed on Vercel, covered by 841 unit and 206 end-to-end tests.',
           'Cross-platform applications delivered as web, PWA and Electron builds.',
         ],
+      },
+    ],
+  },
+  education: {
+    title: 'Education',
+    entries: [
+      {
+        degree: 'Higher Vocational Degree (CFGS) in Web Application Development (DAW)',
+        institution: 'IES Europa',
+        period: 'Sep 2023 – Jun 2025',
+      },
+      {
+        degree: 'Intermediate Vocational Degree (CFGM) in Microcomputer Systems and Networks (SMR)',
+        institution: 'CCC Centro de Estudios Profesionales',
+        period: '2021 – 2023',
       },
     ],
   },
@@ -247,10 +275,13 @@ const es: Content = {
   nav: {
     label: 'Principal',
     experience: 'Experiencia',
+    education: 'Formación',
     projects: 'Proyectos',
     workflow: 'Metodología',
     contact: 'Contacto',
     languageToggle: 'Switch to English',
+    switchToLight: 'Cambiar al tema claro',
+    switchToDark: 'Cambiar al tema oscuro',
     workspace: 'Espacio 3D',
     skipToContent: 'Saltar al contenido',
   },
@@ -275,9 +306,9 @@ const es: Content = {
       detail: 'Fichas de alumnado volcadas por script en un cuestionario estadístico oficial',
     },
     {
-      value: '10 años',
-      label: 'Datos históricos sincronizados',
-      detail: 'Historial de calificaciones académicas, 2016–2026',
+      value: '3',
+      label: 'Plataformas de entrega',
+      detail: 'Versiones web, PWA y de escritorio de HabitWorkspace',
     },
   ],
   experience: {
@@ -311,6 +342,21 @@ const es: Content = {
           'Aplicación de gestión de incidencias desplegada en Vercel, cubierta por 841 pruebas unitarias y 206 de extremo a extremo.',
           'Aplicaciones multiplataforma entregadas como web, PWA y escritorio con Electron.',
         ],
+      },
+    ],
+  },
+  education: {
+    title: 'Formación',
+    entries: [
+      {
+        degree: 'Ciclo Formativo de Grado Superior (CFGS) en Desarrollo de Aplicaciones Web (DAW)',
+        institution: 'IES Europa',
+        period: 'sept. 2023 – jun. 2025',
+      },
+      {
+        degree: 'Ciclo Formativo de Grado Medio (CFGM) en Sistemas Microinformáticos y Redes (SMR)',
+        institution: 'CCC Centro de Estudios Profesionales',
+        period: '2021 – 2023',
       },
     ],
   },

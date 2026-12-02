@@ -43,7 +43,7 @@ export default function WorkspaceScene() {
   if (!webgl) throw new Error('WebGL 2 is not available')
 
   return (
-    <main className="relative h-dvh w-full overflow-hidden bg-zinc-950">
+    <main data-theme="dark" className="relative h-dvh w-full overflow-hidden bg-zinc-950 text-zinc-100">
       <Hud t={t} />
       <div ref={panelLayer} className="relative size-full overflow-hidden">
         <Canvas dpr={[1, 1.5]} camera={{ fov: FOV, position: START_POSITION }}>

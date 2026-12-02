@@ -7,9 +7,9 @@ export function LanguageToggle({ label }: { label: string }) {
 
   return (
     <button type="button" onClick={toggleLang} aria-label={label} className={`${secondaryButton} px-3`}>
-      <span className={lang === 'en' ? 'text-sky-400' : 'text-zinc-500'}>EN</span>
-      <span aria-hidden="true" className="text-zinc-700">/</span>
-      <span className={lang === 'es' ? 'text-sky-400' : 'text-zinc-500'}>ES</span>
+      <span className={lang === 'en' ? 'text-accent' : 'text-muted'}>EN</span>
+      <span aria-hidden="true" className="text-line-strong">/</span>
+      <span className={lang === 'es' ? 'text-accent' : 'text-muted'}>ES</span>
     </button>
   )
 }
