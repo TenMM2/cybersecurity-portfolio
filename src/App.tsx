@@ -1,9 +1,12 @@
 import { ArrowUpRight, Box, Lock, Mail, X } from 'lucide-react'
-import { useEffect, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, type ReactNode } from 'react'
+import { ErrorBoundary } from './components/ErrorBoundary'
 import { LanguageToggle } from './components/LanguageToggle'
 import { focusRing, primaryButton, secondaryButton, textLink } from './components/styles'
 import { content, EMAIL, GITHUB_URL, LINKEDIN_URL, type Content } from './i18n/content'
 import { usePortfolioStore } from './store/usePortfolioStore'
+
+const WorkspaceScene = lazy(() => import('./features/world-3d/WorkspaceScene'))
 
 const year = new Date().getFullYear()
 const container = 'mx-auto w-full max-w-5xl px-4 sm:px-6'
@@ -214,14 +217,16 @@ function Footer({ t }: { t: Content }) {
   )
 }
 
-function Workspace({ t }: { t: Content }) {
+function WorkspaceStatus({ t, title, detail }: { t: Content; title: string; detail?: string }) {
   const setMode = usePortfolioStore((s) => s.setMode)
 
   return (
     <main className="flex min-h-dvh flex-col items-center justify-center gap-4 p-6 text-center">
       <Box aria-hidden="true" className="size-10 text-sky-400" />
-      <h1 className="text-3xl font-semibold tracking-tight">{t.workspace.title}</h1>
-      <p className="text-zinc-400">{t.workspace.description}</p>
+      <h1 role="status" className="text-2xl font-semibold tracking-tight">
+        {title}
+      </h1>
+      {detail && <p className="max-w-md text-zinc-400">{detail}</p>}
       <button type="button" autoFocus onClick={() => setMode('2d')} className={`${primaryButton} mt-4`}>
         <X aria-hidden="true" className="size-4" />
         {t.workspace.exit}
@@ -239,7 +244,18 @@ export default function App() {
     document.documentElement.lang = lang
   }, [lang])
 
-  if (mode === '3d') return <Workspace t={t} />
+  if (mode === '3d') {
+    const unavailable = (
+      <WorkspaceStatus t={t} title={t.workspace.unavailable} detail={t.workspace.unavailableDetail} />
+    )
+    return (
+      <ErrorBoundary fallback={unavailable}>
+        <Suspense fallback={<WorkspaceStatus t={t} title={t.workspace.loading} />}>
+          <WorkspaceScene />
+        </Suspense>
+      </ErrorBoundary>
+    )
+  }
 
   return (
     <div id="top">
