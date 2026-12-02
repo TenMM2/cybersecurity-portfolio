@@ -9,7 +9,7 @@ export const RASTER_SCALE = 3
 
 export type PanelSize = readonly [width: number, height: number]
 
-export const PROJECT_PANEL: PanelSize = [380, 260]
+export const PROJECT_PANEL: PanelSize = [380, 285]
 export const HERO_PANEL: PanelSize = [780, 150]
 export const WORKFLOW_PANEL: PanelSize = [420, 260]
-export const CONTACT_PANEL: PanelSize = [320, 210]
+export const CONTACT_PANEL: PanelSize = [360, 205]

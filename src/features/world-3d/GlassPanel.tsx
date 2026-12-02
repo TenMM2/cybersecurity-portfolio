@@ -3,6 +3,7 @@ import { useContext, useState, type ReactNode, type RefObject } from 'react'
 import { RASTER_SCALE, UNITS_PER_PIXEL, type PanelSize } from './dimensions'
 import { Frame } from './Frame'
 import { PanelLayerContext } from './panelLayer'
+import type { Accent } from './theme'
 
 interface GlassPanelProps {
   position: [number, number, number]
@@ -15,10 +16,12 @@ interface GlassPanelProps {
   onSelect?: () => void
   /** Marks the panel as the camera's current focus. */
   active?: boolean
+  /** Colour family of the module the panel belongs to. */
+  accent: Accent
 }
 
-/** Dark glass panel of real HTML floating in the scene on a metallic frame. */
-export function GlassPanel({ position, rotationY = 0, size, children, post, onSelect, active }: GlassPanelProps) {
+/** Frosted white card of real HTML floating in the scene, with a colour-coded accent bar. */
+export function GlassPanel({ position, rotationY = 0, size, children, post, onSelect, active, accent }: GlassPanelProps) {
   const layer = useContext(PanelLayerContext)
   const [hovered, setHovered] = useState(false)
   useCursor(hovered && Boolean(onSelect))
@@ -30,11 +33,11 @@ export function GlassPanel({ position, rotationY = 0, size, children, post, onSe
 
   return (
     <group position={position} rotation={[0, rotationY, 0]}>
-      <Frame width={width} height={height} highlighted={highlighted} />
+      <Frame width={width} height={height} highlighted={highlighted} color={accent.main} />
       {post && (
         <mesh position={[0, -(position[1] + height / 2) / 2, -0.06]}>
           <cylinderGeometry args={[0.018, 0.018, position[1] - height / 2, 12]} />
-          <meshStandardMaterial color="#71717a" metalness={1} roughness={0.35} />
+          <meshStandardMaterial color="#94a3b8" metalness={0.4} roughness={0.45} />
         </mesh>
       )}
       {onSelect && (
@@ -63,11 +66,17 @@ export function GlassPanel({ position, rotationY = 0, size, children, post, onSe
       >
         <div style={{ width: pixelsWide * RASTER_SCALE, height: pixelsHigh * RASTER_SCALE }}>
           <div
-            style={{ width: pixelsWide, height: pixelsHigh, transform: `scale(${RASTER_SCALE})`, transformOrigin: '0 0' }}
-            className={`overflow-hidden rounded-lg border bg-linear-to-br from-zinc-800/80 to-zinc-900/80 text-zinc-100 transition-colors duration-200 select-none ${
-              highlighted ? 'border-sky-400/60' : 'border-white/10'
-            }`}
+            style={{ width: pixelsWide, height: pixelsHigh, transform: `scale(${RASTER_SCALE})`, transformOrigin: '0 0',
+              outline: highlighted ? `2px solid ${accent.main}` : undefined,
+              outlineOffset: -2,
+            }}
+            className="relative overflow-hidden rounded-xl bg-white/90 text-slate-900 shadow-xl ring-1 ring-slate-900/10 select-none"
           >
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 h-1.5"
+              style={{ background: `linear-gradient(90deg, ${accent.main}, ${accent.alt})` }}
+            />
             {children}
           </div>
         </div>
