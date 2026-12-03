@@ -4,11 +4,14 @@ Personal portfolio of **Saúl**, Full-Stack Developer & AI Automation Engineer. 
 
 ## Highlights
 
+- **Editorial Bento layout.** Asymmetric hero with live Spain time and a teaser for the island, alternating project showcases, a selectable workflow and timelines.
+- **Depth-parallax previews.** Project images react to scroll and pointer through [`img-auto-parallax`](https://github.com/antfu/img-auto-parallax), loaded only when needed. Depth maps are precompiled, so no model is downloaded; with reduced motion they stay as still images.
+- **Safe visuals.** Incident and habit previews are the real interfaces with demo data; procurement and academic records previews are illustrative mock-ups in which every name and figure is invented.
 - **Light and dark themes.** A toggle in the navbar switches between a midnight-slate dark theme (the default) and a crisp light one. The choice is remembered and applied before first paint, so there is no flash. The 3D island is always daylight.
 - **Bilingual, instantly.** English by default with an EN / ES toggle. Both languages live in typed dictionaries, so a missing translation fails the build.
 - **Two ways to browse.** A standard, accessible page, and a floating island where you drive an explorer bot (WASD, arrows, click or tap) to six stations: four projects, an AI engineering lab and a profile and contact portal. Each opens a readable panel as you arrive; teleport buttons and a discovery counter are always at hand.
 - **3D stays out of the way.** The scene is loaded on demand with `React.lazy`; the initial bundle does not include Three.js. If WebGL is unavailable or the scene fails to load, visitors get a clear message and a way back to the standard page.
-- **Accessible by default.** Semantic landmarks, skip link, visible focus states, labelled controls, links that announce they open a new tab, and reduced-motion support in the 3D scene.
+- **Accessible by default.** Semantic landmarks, skip link, visible focus states, labelled controls, links that announce they open a new tab, and reduced-motion support.
 - **Responsive.** The 2D page adapts from 320 px upwards. On small screens the island is played with taps and teleport buttons, and the zone panel becomes a bottom sheet.
 
 ## Tech stack
@@ -20,7 +23,8 @@ Personal portfolio of **Saúl**, Full-Stack Developer & AI Automation Engineer. 
 | Styling | Tailwind CSS v4 |
 | State | Zustand (language, theme, 2D/3D mode, island state) |
 | 3D | three, @react-three/fiber, @react-three/drei |
-| Icons | lucide-react |
+| Icons and type | lucide-react; Bricolage Grotesque, Instrument Sans and JetBrains Mono (self-hosted) |
+| Parallax | img-auto-parallax |
 
 ## Getting started
 
@@ -32,15 +36,16 @@ npm run dev       # start the dev server
 npm run build     # type-check and build for production
 npm run preview   # serve the production build locally
 npm run lint      # run Oxlint
-npm test          # unit tests for movement and zone rules
+npm test          # unit tests for movement, zone rules and previews
 ```
 
 ## Project structure
 
 ```
 src/
-├── App.tsx                    # 2D page (hero, experience, education, projects), theme toggle, 3D loading/error states
+├── App.tsx                    # Chooses 2D or 3D, applies theme and language, 3D loading/error states
 ├── components/                # Shared UI: language toggle, error boundary, styles
+├── features/portfolio-2d/     # Header, Bento hero, projects, parallax frame, workflow and timelines
 ├── features/world-3d/         # Lazy-loaded 3D island
 │   ├── WorkspaceScene.tsx     # Canvas and overlay composition
 │   ├── Player.tsx             # Explorer bot, trail and per-frame movement

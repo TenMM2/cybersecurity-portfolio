@@ -26,7 +26,14 @@ export interface EducationEntry {
   period: string
 }
 
+export type PreviewName = 'incidents' | 'procurement' | 'records' | 'habits'
+
 export interface Project {
+  /** Base name of the preview and its depth map in `public/projects/`. */
+  preview: PreviewName
+  /** True when the preview is an illustrative mock-up rather than the real interface. */
+  mockup: boolean
+  previewAlt: string
   title: string
   category: string
   impact: string
@@ -80,6 +87,18 @@ export interface Content {
     steps: [WorkflowStep, WorkflowStep, WorkflowStep]
   }
   footer: { title: string; email: string }
+  showcase: {
+    status: string
+    localTime: string
+    teaserKicker: string
+    teaserTitle: string
+    teaserText: string
+    teaserCta: string
+    screenshot: string
+    mockup: string
+    stepOutputs: [string, string, string]
+    footerLead: string
+  }
   workspace: {
     title: string
     exit: string
@@ -212,6 +231,9 @@ const en: Content = {
         description:
           'Helpdesk for logging and tracking incidents against service levels, built with a three-agent Claude Code team and verified with unit and browser tests.',
         stack: stacks.incidents,
+        preview: 'incidents',
+        mockup: false,
+        previewAlt: 'Incident list with status, priority and assignee columns, showing invented tickets',
         link: links.incidents,
       },
       {
@@ -221,6 +243,9 @@ const en: Content = {
         description:
           'Budgets, purchase orders and invoices with role-based approvals and business rules enforced in the database.',
         stack: stacks.procurement,
+        preview: 'procurement',
+        mockup: true,
+        previewAlt: 'Mock-up of a budget dashboard with divisions, purchase orders and approval states',
         link: links.procurement,
       },
       {
@@ -230,6 +255,9 @@ const en: Content = {
         description:
           'Brings pupil academic records together from the school information system and produces bilingual certificates, with role-based access.',
         stack: stacks.records,
+        preview: 'records',
+        mockup: true,
+        previewAlt: 'Mock-up of an academic records table beside a bilingual certificate preview',
         link: links.records,
       },
       {
@@ -239,6 +267,9 @@ const en: Content = {
         description:
           'Local-first habit tracking workspace with offline support, an AI assistant and a Windows desktop build.',
         stack: stacks.habits,
+        preview: 'habits',
+        mockup: false,
+        previewAlt: 'HabitWorkspace dashboard with streak, completion figures and a 14-day chart in demo mode',
         link: links.habits,
       },
     ],
@@ -264,6 +295,18 @@ const en: Content = {
   footer: {
     title: 'Contact',
     email: 'Email',
+  },
+  showcase: {
+    status: 'Building with AI agents and automated tests',
+    localTime: 'Spain',
+    teaserKicker: 'Playable',
+    teaserTitle: 'Explore the 3D island',
+    teaserText: 'Drive an explorer bot to six stations: four projects, an AI lab and a contact portal.',
+    teaserCta: 'Launch the island',
+    screenshot: 'Real interface · demo data',
+    mockup: 'Illustrative mock-up · synthetic data',
+    stepOutputs: ['spec · data model · acceptance criteria', 'implement · review · separate roles', 'types · lint · unit · end-to-end'],
+    footerLead: 'Have an internal process that deserves better software?',
   },
   workspace: {
     title: '3D Workspace',
@@ -391,6 +434,9 @@ const es: Content = {
         description:
           'Mesa de ayuda para registrar y seguir incidencias según niveles de servicio, construida con un equipo de tres agentes de Claude Code y verificada con pruebas unitarias y de navegador.',
         stack: stacks.incidents,
+        preview: 'incidents',
+        mockup: false,
+        previewAlt: 'Lista de incidencias con estado, prioridad y asignación, con tickets inventados',
         link: links.incidents,
       },
       {
@@ -400,6 +446,9 @@ const es: Content = {
         description:
           'Presupuestos, pedidos y facturas con aprobaciones por rol y reglas de negocio aplicadas en la base de datos.',
         stack: stacks.procurement,
+        preview: 'procurement',
+        mockup: true,
+        previewAlt: 'Maqueta de un panel de presupuestos con divisiones, pedidos y estados de aprobación',
         link: links.procurement,
       },
       {
@@ -409,6 +458,9 @@ const es: Content = {
         description:
           'Reúne los expedientes del alumnado desde el sistema de gestión del centro y genera certificados bilingües, con acceso por roles.',
         stack: stacks.records,
+        preview: 'records',
+        mockup: true,
+        previewAlt: 'Maqueta de una tabla de expedientes junto a la vista previa de un certificado bilingüe',
         link: links.records,
       },
       {
@@ -418,6 +470,9 @@ const es: Content = {
         description:
           'Espacio de seguimiento de hábitos con datos locales, funcionamiento sin conexión, asistente de IA y versión de escritorio para Windows.',
         stack: stacks.habits,
+        preview: 'habits',
+        mockup: false,
+        previewAlt: 'Panel de HabitWorkspace en modo demo con racha, cumplimiento y gráfico de 14 días',
         link: links.habits,
       },
     ],
@@ -443,6 +498,18 @@ const es: Content = {
   footer: {
     title: 'Contacto',
     email: 'Correo',
+  },
+  showcase: {
+    status: 'Construyendo con agentes de IA y pruebas automatizadas',
+    localTime: 'España',
+    teaserKicker: 'Jugable',
+    teaserTitle: 'Explora la isla 3D',
+    teaserText: 'Conduce un robot explorador a seis estaciones: cuatro proyectos, un laboratorio de IA y un portal de contacto.',
+    teaserCta: 'Entrar en la isla',
+    screenshot: 'Interfaz real · datos de demostración',
+    mockup: 'Maqueta ilustrativa · datos sintéticos',
+    stepOutputs: ['especificación · modelo de datos · criterios', 'implementar · revisar · roles separados', 'tipos · lint · unitarias · extremo a extremo'],
+    footerLead: '¿Tienes un proceso interno que merece mejor software?',
   },
   workspace: {
     title: 'Espacio 3D',
