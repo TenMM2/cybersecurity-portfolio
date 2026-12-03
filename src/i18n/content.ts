@@ -1,4 +1,7 @@
-import type { CameraView, Lang } from '../store/usePortfolioStore'
+import type { Lang } from '../store/usePortfolioStore'
+
+/** The six places that can be explored in the 3D island. */
+export type ZoneId = 'incidents' | 'procurement' | 'records' | 'habits' | 'ai-lab' | 'portal'
 
 export const GITHUB_URL = 'https://github.com/TenMM2'
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/sa%C3%BAl-l%C3%A1zaro-casterad-349266211/'
@@ -83,8 +86,12 @@ export interface Content {
     loading: string
     unavailable: string
     unavailableDetail: string
-    camerasLabel: string
-    cameras: Record<CameraView, string>
+    discovered: string
+    hint: string
+    hintTouch: string
+    teleportLabel: string
+    close: string
+    zones: Record<ZoneId, string>
   }
 }
 
@@ -260,13 +267,24 @@ const en: Content = {
   },
   workspace: {
     title: '3D Workspace',
-    exit: 'Exit 3D',
+    exit: '2D Executive View',
     loading: 'Loading 3D workspace…',
     unavailable: '3D view unavailable',
     unavailableDetail:
       'This device or browser could not start the 3D scene. All content is available in the standard view.',
-    camerasLabel: 'Camera views',
-    cameras: { overview: 'Overview', projects: 'Projects', 'ai-pipeline': 'AI pipeline', contact: 'Contact' },
+    discovered: 'Discovered',
+    hint: 'WASD / Arrows or Click to move · Drag to look around',
+    hintTouch: 'Tap to move · Drag to look around',
+    teleportLabel: 'Teleport to a zone',
+    close: 'Close panel',
+    zones: {
+      incidents: 'Incidents',
+      procurement: 'Procurement',
+      records: 'Records',
+      habits: 'HabitWorkspace',
+      'ai-lab': 'AI Lab',
+      portal: 'Profile & Contact',
+    },
   },
 }
 
@@ -428,13 +446,24 @@ const es: Content = {
   },
   workspace: {
     title: 'Espacio 3D',
-    exit: 'Salir de 3D',
+    exit: 'Vista ejecutiva 2D',
     loading: 'Cargando el espacio 3D…',
     unavailable: 'Vista 3D no disponible',
     unavailableDetail:
       'Este dispositivo o navegador no ha podido iniciar la escena 3D. Todo el contenido está disponible en la vista estándar.',
-    camerasLabel: 'Vistas de cámara',
-    cameras: { overview: 'General', projects: 'Proyectos', 'ai-pipeline': 'Flujo IA', contact: 'Contacto' },
+    discovered: 'Descubierto',
+    hint: 'WASD / Flechas o clic para moverte · Arrastra para mirar',
+    hintTouch: 'Toca para moverte · Arrastra para mirar',
+    teleportLabel: 'Teletransporte a una zona',
+    close: 'Cerrar panel',
+    zones: {
+      incidents: 'Incidencias',
+      procurement: 'Compras',
+      records: 'Expedientes',
+      habits: 'HabitWorkspace',
+      'ai-lab': 'Laboratorio IA',
+      portal: 'Perfil y contacto',
+    },
   },
 }
 

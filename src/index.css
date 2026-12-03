@@ -77,3 +77,11 @@
     radial-gradient(60% 55% at 15% 0%, var(--glow-a), transparent 70%),
     radial-gradient(50% 50% at 88% 18%, var(--glow-b), transparent 70%);
 }
+
+/* Entrance of the zone panel on the 3D island. */
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
