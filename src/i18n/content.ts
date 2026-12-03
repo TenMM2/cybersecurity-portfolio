@@ -5,7 +5,8 @@ export type ZoneId = 'incidents' | 'procurement' | 'records' | 'habits' | 'ai-la
 
 export const GITHUB_URL = 'https://github.com/TenMM2'
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/sa%C3%BAl-l%C3%A1zaro-casterad-349266211/'
-export const EMAIL = 'saullazarocasterad@gmail.com'
+/** Assembled on demand so the full address is not a literal in the bundle. */
+export const emailAddress = () => ['saullazarocasterad', 'gmail.com'].join(String.fromCharCode(64))
 
 export interface Metric {
   value: string
@@ -86,7 +87,7 @@ export interface Content {
     intro: string
     steps: [WorkflowStep, WorkflowStep, WorkflowStep]
   }
-  footer: { title: string; email: string }
+  footer: { title: string; email: string; copy: string; copied: string }
   showcase: {
     status: string
     localTime: string
@@ -98,6 +99,7 @@ export interface Content {
     mockup: string
     stepOutputs: [string, string, string]
     footerLead: string
+    downloadCv: string
   }
   workspace: {
     title: string
@@ -296,9 +298,11 @@ const en: Content = {
   footer: {
     title: 'Contact',
     email: 'Email',
+    copy: 'Copy email',
+    copied: 'Email copied',
   },
   showcase: {
-    status: 'Building with AI agents and automated tests',
+    status: 'Available for Full-Stack & AI Automation roles',
     localTime: 'Spain',
     teaserKicker: 'Playable',
     teaserTitle: 'Explore the 3D island',
@@ -307,6 +311,7 @@ const en: Content = {
     screenshot: 'Real interface · demo data',
     mockup: 'Illustrative mock-up · synthetic data',
     stepOutputs: ['spec · data model · acceptance criteria', 'implement · review · separate roles', 'types · lint · unit · end-to-end'],
+    downloadCv: 'Download CV',
     footerLead: 'Have an internal process that deserves better software?',
   },
   workspace: {
@@ -500,9 +505,11 @@ const es: Content = {
   footer: {
     title: 'Contacto',
     email: 'Correo',
+    copy: 'Copiar correo',
+    copied: 'Correo copiado',
   },
   showcase: {
-    status: 'Construyendo con agentes de IA y pruebas automatizadas',
+    status: 'Disponible para roles Full-Stack y Automatización con IA',
     localTime: 'España',
     teaserKicker: 'Jugable',
     teaserTitle: 'Explora la isla 3D',
@@ -511,6 +518,7 @@ const es: Content = {
     screenshot: 'Interfaz real · datos de demostración',
     mockup: 'Maqueta ilustrativa · datos sintéticos',
     stepOutputs: ['especificación · modelo de datos · criterios', 'implementar · revisar · roles separados', 'tipos · lint · unitarias · extremo a extremo'],
+    downloadCv: 'Descargar CV',
     footerLead: '¿Tienes un proceso interno que merece mejor software?',
   },
   workspace: {

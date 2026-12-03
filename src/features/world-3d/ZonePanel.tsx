@@ -2,7 +2,8 @@
 import { ArrowUpRight, Lock, X } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { focusRing } from '../../components/styles'
-import { EMAIL, GITHUB_URL, LINKEDIN_URL, type Content } from '../../i18n/content'
+import { EmailActions } from '../../components/EmailActions'
+import { GITHUB_URL, LINKEDIN_URL, type Content } from '../../i18n/content'
 import { useGameStore } from './gameStore'
 import { ZONES, type Zone } from './zones'
 
@@ -107,8 +108,8 @@ function PortalDetails({ zone, t }: { zone: Zone; t: Content }) {
         ))}
       </ul>
       <ul className="mt-4 flex flex-wrap gap-2">
-        <li>
-          <ExternalLink t={t} href={`mailto:${EMAIL}`} label={t.footer.email} />
+        <li className="flex w-full flex-wrap gap-2">
+          <EmailActions t={t} className={linkButton} secondaryClassName={linkButton} />
         </li>
         <li>
           <ExternalLink t={t} href={GITHUB_URL} label="GitHub" />

@@ -1,4 +1,4 @@
-import { ArrowRight, Play } from 'lucide-react'
+import { ArrowRight, Download, Play } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { focusRing, primaryButton, secondaryButton } from '../../components/styles'
 import { GITHUB_URL, type Content } from '../../i18n/content'
@@ -103,6 +103,10 @@ export function Hero({ t, lang }: { t: Content; lang: Lang }) {
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="#projects" className={primaryButton}>
               {t.hero.primaryCta}
+            </a>
+            <a href={`${import.meta.env.BASE_URL}cv-saul-lazaro.pdf`} download className={secondaryButton}>
+              <Download aria-hidden="true" className="size-4" />
+              {t.showcase.downloadCv}
             </a>
             <a href={GITHUB_URL} target="_blank" rel="noreferrer" className={secondaryButton}>
               {t.hero.secondaryCta}

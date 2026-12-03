@@ -1,9 +1,9 @@
 import '@fontsource-variable/bricolage-grotesque'
 import '@fontsource-variable/instrument-sans'
 import '@fontsource-variable/jetbrains-mono'
-import { Mail } from 'lucide-react'
+import { EmailActions } from '../../components/EmailActions'
 import { primaryButton, secondaryButton } from '../../components/styles'
-import { EMAIL, GITHUB_URL, LINKEDIN_URL, type Content } from '../../i18n/content'
+import { GITHUB_URL, LINKEDIN_URL, type Content } from '../../i18n/content'
 import type { Lang } from '../../store/usePortfolioStore'
 import { Header } from './Header'
 import { Hero } from './Hero'
@@ -23,10 +23,7 @@ function Footer({ t }: { t: Content }) {
             {t.showcase.footerLead}
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <a href={`mailto:${EMAIL}`} aria-label={`${t.footer.email}: ${EMAIL}`} className={primaryButton}>
-              <Mail aria-hidden="true" className="size-4" />
-              {t.footer.email}
-            </a>
+            <EmailActions t={t} className={primaryButton} secondaryClassName={secondaryButton} />
             {[
               ['GitHub', GITHUB_URL],
               ['LinkedIn', LINKEDIN_URL],

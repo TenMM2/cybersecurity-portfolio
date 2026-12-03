@@ -177,14 +177,36 @@
 .parallax {
   perspective: 900px;
 }
+/* The frame tilts as a whole, so tilting never uncovers an edge of the image. */
+.parallax figure {
+  transform: rotateX(calc(var(--tilt-y, 0) * -7deg)) rotateY(calc(var(--tilt-x, 0) * 7deg));
+  transition: transform 0.2s ease-out;
+}
 .parallax img {
-  transform: translate3d(calc(var(--tilt-x, 0) * -1.5%), calc(var(--shift, 0%) + var(--tilt-y, 0) * -1.5%), 0)
-    rotateX(calc(var(--tilt-y, 0) * -3deg)) rotateY(calc(var(--tilt-x, 0) * 3deg)) scale(1.07);
-  transition: transform 0.15s ease-out;
+  transform: translate3d(0, var(--shift, 0%), 0) scale(1.14);
+}
+.parallax .sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at calc((var(--tilt-x, 0) + 0.5) * 100%) calc((var(--tilt-y, 0) + 0.5) * 100%),
+    rgb(255 255 255 / 0.22),
+    transparent 55%
+  );
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.parallax:hover .sheen {
+  opacity: 1;
 }
 @media (prefers-reduced-motion: reduce) {
+  .parallax figure,
   .parallax img {
     transform: none;
+  }
+  .parallax .sheen {
+    display: none;
   }
 }
 
