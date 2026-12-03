@@ -5,6 +5,7 @@ import { usePortfolioStore } from '../../store/usePortfolioStore'
 import { FollowCamera } from './FollowCamera'
 import { Hud } from './Hud'
 import { Player } from './Player'
+import { StaticShadows } from './StaticShadows'
 import { WorldEnvironment } from './WorldEnvironment'
 import { WorldZones } from './WorldZones'
 import { ZonePanel } from './ZonePanel'
@@ -35,6 +36,7 @@ export default function WorkspaceScene() {
           <WorldZones t={t} reducedMotion={reducedMotion} />
           <Player reducedMotion={reducedMotion} />
           <FollowCamera reducedMotion={reducedMotion} />
+          <StaticShadows />
         </Canvas>
       </div>
       <ZonePanel t={t} />

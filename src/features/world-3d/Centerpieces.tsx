@@ -2,6 +2,7 @@
 import { useFrame } from '@react-three/fiber'
 import { useRef } from 'react'
 import { DoubleSide, type Group } from 'three'
+import { frameTime } from './smoothing'
 import type { Zone } from './zones'
 
 interface PieceProps {
@@ -14,20 +15,20 @@ interface PieceProps {
 function Spin({ speed, paused, children }: { speed: number; paused: boolean; children: React.ReactNode }) {
   const group = useRef<Group>(null)
   useFrame((_, delta) => {
-    if (group.current && !paused) group.current.rotation.y += delta * speed
+    if (group.current && !paused) group.current.rotation.y += frameTime(delta) * speed
   })
   return <group ref={group}>{children}</group>
 }
 
 function Solid({ color, glow = 0 }: { color: string; glow?: number }) {
-  return <meshStandardMaterial color={color} emissive={color} emissiveIntensity={glow} roughness={0.35} metalness={0.2} />
+  return <meshLambertMaterial color={color} emissive={color} emissiveIntensity={glow} />
 }
 
 /** Incident desk: an SLA clock with a warning beacon and a stack of tickets. */
 export function Incidents({ zone, active, reducedMotion }: PieceProps) {
   const hand = useRef<Group>(null)
   useFrame((_, delta) => {
-    if (hand.current && !reducedMotion) hand.current.rotation.z -= delta * (active ? 4 : 0.6)
+    if (hand.current && !reducedMotion) hand.current.rotation.z -= frameTime(delta) * (active ? 4 : 0.6)
   })
   return (
     <group>
@@ -38,7 +39,7 @@ export function Incidents({ zone, active, reducedMotion }: PieceProps) {
         </mesh>
         <mesh rotation-x={Math.PI / 2}>
           <cylinderGeometry args={[0.78, 0.78, 0.1, 40]} />
-          <meshStandardMaterial color="#ffffff" />
+          <meshLambertMaterial color="#ffffff" />
         </mesh>
         {[0.07, -0.07].map((z) => (
           <group key={z} ref={z > 0 ? hand : undefined} position={[0, 0, z]}>
@@ -109,7 +110,7 @@ export function Records({ zone, active, reducedMotion }: PieceProps) {
           </mesh>
           <mesh position={[0.04, 0, 0.02]}>
             <boxGeometry args={[1.66 - i * 0.12, 0.18, 1.16]} />
-            <meshStandardMaterial color="#fffbeb" />
+            <meshLambertMaterial color="#fffbeb" />
           </mesh>
         </group>
       ))}
@@ -177,17 +178,16 @@ export function AiLab({ zone, active, reducedMotion }: PieceProps) {
   useFrame((_, delta) => {
     if (reducedMotion) return
     const speed = active ? 1.8 : 0.5
-    orbits.current?.children.forEach((orbit, i) => {
-      orbit.children[0].rotation.z += delta * speed * (1 + i * 0.25)
-    })
-    if (core.current) core.current.rotation.y += delta * speed
+    const rings = orbits.current?.children
+    for (let i = 0; rings && i < rings.length; i++) rings[i].children[0].rotation.z += frameTime(delta) * speed * (1 + i * 0.25)
+    if (core.current) core.current.rotation.y += frameTime(delta) * speed
   })
   return (
     <group position={[0, 1.7, 0]}>
       <group ref={core}>
         <mesh castShadow>
           <icosahedronGeometry args={[0.55, 0]} />
-          <meshStandardMaterial color={zone.color} emissive={zone.color} emissiveIntensity={active ? 0.7 : 0.25} flatShading />
+          <meshLambertMaterial color={zone.color} emissive={zone.color} emissiveIntensity={active ? 0.7 : 0.25} flatShading />
         </mesh>
         <mesh>
           <icosahedronGeometry args={[0.8, 0]} />
@@ -221,7 +221,7 @@ export function AiLab({ zone, active, reducedMotion }: PieceProps) {
 export function Portal({ zone, active, reducedMotion }: PieceProps) {
   const veil = useRef<Group>(null)
   useFrame((_, delta) => {
-    if (veil.current && !reducedMotion) veil.current.rotation.z += delta * (active ? 1.2 : 0.3)
+    if (veil.current && !reducedMotion) veil.current.rotation.z += frameTime(delta) * (active ? 1.2 : 0.3)
   })
   return (
     // The arch faces the island centre.

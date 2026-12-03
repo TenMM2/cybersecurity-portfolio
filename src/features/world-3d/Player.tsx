@@ -1,8 +1,9 @@
 import { useFrame } from '@react-three/fiber'
-import { useMemo, useRef } from 'react'
+import { memo, useMemo, useRef } from 'react'
 import { MathUtils, Object3D, type Group, type InstancedMesh, type Mesh } from 'three'
 import { useMovementKeys } from './controls'
 import { player, useGameStore, view } from './gameStore'
+import { frameTime } from './smoothing'
 import { inputDirection, MAX_SPEED, stepPlayer, zoneAt } from './movement'
 
 const TRAIL_LENGTH = 28
@@ -16,8 +17,9 @@ function Trail() {
   const cooldown = useRef(0)
   const dummy = useMemo(() => new Object3D(), [])
 
-  useFrame((_, delta) => {
+  useFrame((_, rawDelta) => {
     if (!mesh.current) return
+    const delta = frameTime(rawDelta)
     cooldown.current -= delta
     if (cooldown.current <= 0 && Math.hypot(player.vx, player.vz) > 1.5) {
       const puff = puffs.current[next.current]
@@ -27,14 +29,15 @@ function Trail() {
       next.current = (next.current + 1) % TRAIL_LENGTH
       cooldown.current = 0.035
     }
-    puffs.current.forEach((puff, index) => {
+    for (let index = 0; index < TRAIL_LENGTH; index++) {
+      const puff = puffs.current[index]
       puff.age = Math.min(TRAIL_LIFE, puff.age + delta)
       const left = 1 - puff.age / TRAIL_LIFE
       dummy.position.set(puff.x, 0.25 + puff.age * 0.4, puff.z)
       dummy.scale.setScalar(left * 0.13)
       dummy.updateMatrix()
-      mesh.current?.setMatrixAt(index, dummy.matrix)
-    })
+      mesh.current.setMatrixAt(index, dummy.matrix)
+    }
     mesh.current.instanceMatrix.needsUpdate = true
   })
 
@@ -47,7 +50,7 @@ function Trail() {
 }
 
 /** The explorer bot: it reads the controls, moves, and reports which zone it is standing in. */
-export function Player({ reducedMotion }: { reducedMotion: boolean }) {
+export const Player = memo(function Player({ reducedMotion }: { reducedMotion: boolean }) {
   const keys = useMovementKeys()
   const root = useRef<Group>(null)
   const body = useRef<Group>(null)
@@ -57,7 +60,7 @@ export function Player({ reducedMotion }: { reducedMotion: boolean }) {
 
   useFrame((_, delta) => {
     // A long frame (tab switch) must not teleport the bot.
-    const dt = Math.min(delta, 1 / 20)
+    const dt = frameTime(delta)
     time.current += dt
     stepPlayer(player, inputDirection(keys.current, view.yaw), dt)
 
@@ -86,25 +89,30 @@ export function Player({ reducedMotion }: { reducedMotion: boolean }) {
   return (
     <>
       <group ref={root}>
+        {/* soft contact shadow, since the shadow map is not redrawn as the bot moves */}
+        <mesh position={[0, 0.07, 0]} rotation-x={-Math.PI / 2} raycast={() => null}>
+          <circleGeometry args={[0.55, 24]} />
+          <meshBasicMaterial color="#0f172a" transparent opacity={0.18} depthWrite={false} />
+        </mesh>
         <group ref={body}>
           {/* torso */}
-          <mesh castShadow>
+          <mesh>
             <capsuleGeometry args={[0.34, 0.22, 8, 24]} />
-            <meshStandardMaterial color="#ffffff" roughness={0.3} metalness={0.15} />
+            <meshLambertMaterial color="#ffffff" />
           </mesh>
           <mesh position={[0, -0.05, 0]} rotation-x={Math.PI / 2}>
             <torusGeometry args={[0.345, 0.045, 12, 40]} />
-            <meshStandardMaterial color="#6366f1" roughness={0.35} />
+            <meshLambertMaterial color="#6366f1" />
           </mesh>
           {/* head, visor and eyes */}
           <group position={[0, 0.68, 0]}>
-            <mesh castShadow scale={[1.1, 0.92, 1]}>
+            <mesh scale={[1.1, 0.92, 1]}>
               <sphereGeometry args={[0.38, 32, 24]} />
-              <meshStandardMaterial color="#ffffff" roughness={0.25} metalness={0.15} />
+              <meshLambertMaterial color="#ffffff" />
             </mesh>
             <mesh position={[0, 0.01, 0.15]} scale={[1.25, 0.72, 0.95]}>
               <sphereGeometry args={[0.27, 32, 24]} />
-              <meshStandardMaterial color="#0f172a" roughness={0.12} metalness={0.5} />
+              <meshLambertMaterial color="#0f172a" />
             </mesh>
             <group ref={eyes} position={[0, 0.02, 0.41]}>
               {[-0.11, 0.11].map((x) => (
@@ -115,14 +123,14 @@ export function Player({ reducedMotion }: { reducedMotion: boolean }) {
               ))}
             </group>
             {[-0.42, 0.42].map((x) => (
-              <mesh key={x} position={[x, 0, 0]} rotation-z={Math.PI / 2} castShadow>
+              <mesh key={x} position={[x, 0, 0]} rotation-z={Math.PI / 2}>
                 <cylinderGeometry args={[0.11, 0.11, 0.08, 20]} />
-                <meshStandardMaterial color="#14b8a6" roughness={0.3} />
+                <meshLambertMaterial color="#14b8a6" />
               </mesh>
             ))}
             <mesh position={[0, 0.43, 0]}>
               <cylinderGeometry args={[0.015, 0.015, 0.2, 8]} />
-              <meshStandardMaterial color="#94a3b8" />
+              <meshLambertMaterial color="#94a3b8" />
             </mesh>
             <mesh position={[0, 0.56, 0]}>
               <sphereGeometry args={[0.065, 16, 16]} />
@@ -131,15 +139,15 @@ export function Player({ reducedMotion }: { reducedMotion: boolean }) {
           </group>
           {/* floating hands */}
           {[-0.52, 0.52].map((x) => (
-            <mesh key={x} position={[x, -0.05, 0.02]} castShadow>
+            <mesh key={x} position={[x, -0.05, 0.02]}>
               <sphereGeometry args={[0.11, 20, 16]} />
-              <meshStandardMaterial color="#6366f1" roughness={0.35} />
+              <meshLambertMaterial color="#6366f1" />
             </mesh>
           ))}
           {/* back pack, so the bot also reads well from behind */}
-          <mesh position={[0, 0.08, -0.34]} castShadow>
+          <mesh position={[0, 0.08, -0.34]}>
             <boxGeometry args={[0.34, 0.36, 0.14]} />
-            <meshStandardMaterial color="#6366f1" roughness={0.35} />
+            <meshLambertMaterial color="#6366f1" />
           </mesh>
           <mesh position={[0, 0.08, -0.42]} rotation-y={Math.PI}>
             <circleGeometry args={[0.08, 24]} />
@@ -159,4 +167,4 @@ export function Player({ reducedMotion }: { reducedMotion: boolean }) {
       {!reducedMotion && <Trail />}
     </>
   )
-}
+})

@@ -36,7 +36,7 @@ export function Pulse({
 
   return (
     <mesh ref={mesh} position={from}>
-      <sphereGeometry args={[size, 16, 16]} />
+      <sphereGeometry args={[size, 10, 8]} />
       <meshBasicMaterial color={color} />
     </mesh>
   )
