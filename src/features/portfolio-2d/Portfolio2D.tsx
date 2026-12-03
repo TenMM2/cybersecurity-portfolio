@@ -8,7 +8,7 @@ import type { Lang } from '../../store/usePortfolioStore'
 import { Header } from './Header'
 import { Hero } from './Hero'
 import { Education, Experience, Workflow } from './Journey'
-import { NewTabHint, Reveal, SpotlightCard } from './primitives'
+import { NewTabHint, SpotlightCard } from './primitives'
 import { Projects } from './Projects'
 
 const year = new Date().getFullYear()
@@ -16,8 +16,7 @@ const container = 'mx-auto w-full max-w-6xl px-4 sm:px-6'
 
 function Footer({ t }: { t: Content }) {
   return (
-    <footer id="contact" className={`${container} scroll-mt-28 pt-8 pb-10 md:scroll-mt-20`}>
-      <Reveal>
+    <footer id="contact" className={`${container} scroll-mt-28 pt-8 pb-24 md:scroll-mt-20`}>
         <SpotlightCard className="p-8 text-center md:p-16">
           <h2 className="font-mono text-xs tracking-widest text-accent uppercase">{t.footer.title}</h2>
           <p className="mx-auto mt-4 max-w-2xl font-display text-3xl font-semibold tracking-tight text-balance md:text-5xl">
@@ -39,7 +38,6 @@ function Footer({ t }: { t: Content }) {
             ))}
           </div>
         </SpotlightCard>
-      </Reveal>
       <p className="mt-8 text-center text-sm text-muted">© {year} Saúl</p>
     </footer>
   )

@@ -1,7 +1,7 @@
 import { Box, X } from 'lucide-react'
 import { lazy, Suspense, useEffect } from 'react'
 import { ErrorBoundary } from './components/ErrorBoundary'
-import { primaryButton } from './components/styles'
+import { primaryButton, secondaryButton } from './components/styles'
 import { Portfolio2D } from './features/portfolio-2d/Portfolio2D'
 import { content, type Content } from './i18n/content'
 import { usePortfolioStore } from './store/usePortfolioStore'
@@ -18,7 +18,13 @@ function WorkspaceStatus({ t, title, detail }: { t: Content; title: string; deta
         {title}
       </h1>
       {detail && <p className="max-w-md text-muted">{detail}</p>}
-      <button type="button" autoFocus onClick={() => setMode('2d')} className={`${primaryButton} mt-4`}>
+      {detail && (
+        // A failed download of the scene is cached by React.lazy, so only a reload retries it.
+        <button type="button" onClick={() => window.location.reload()} className={`${secondaryButton} mt-4`}>
+          {t.workspace.reload}
+        </button>
+      )}
+      <button type="button" autoFocus onClick={() => setMode('2d')} className={`${primaryButton}`}>
         <X aria-hidden="true" className="size-4" />
         {t.workspace.exit}
       </button>

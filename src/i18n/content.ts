@@ -104,6 +104,7 @@ export interface Content {
     exit: string
     loading: string
     unavailable: string
+    reload: string
     unavailableDetail: string
     discovered: string
     hint: string
@@ -313,6 +314,7 @@ const en: Content = {
     exit: '2D Executive View',
     loading: 'Loading 3D workspace…',
     unavailable: '3D view unavailable',
+    reload: 'Reload page',
     unavailableDetail:
       'This device or browser could not start the 3D scene. All content is available in the standard view.',
     discovered: 'Discovered',
@@ -516,6 +518,7 @@ const es: Content = {
     exit: 'Vista ejecutiva 2D',
     loading: 'Cargando el espacio 3D…',
     unavailable: 'Vista 3D no disponible',
+    reload: 'Recargar la página',
     unavailableDetail:
       'Este dispositivo o navegador no ha podido iniciar la escena 3D. Todo el contenido está disponible en la vista estándar.',
     discovered: 'Descubierto',

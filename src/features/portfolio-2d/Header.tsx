@@ -38,8 +38,8 @@ export function Header({ t }: { t: Content }) {
           Saúl<span className="text-accent">.</span>
         </a>
 
-        <nav aria-label={t.nav.label} className="order-last w-full overflow-x-auto md:order-none md:w-auto">
-          <ul className="flex justify-between gap-1.5 py-2 md:justify-start md:gap-7">
+        <nav aria-label={t.nav.label} className="order-last w-full md:order-none md:w-auto">
+          <ul className="flex flex-wrap gap-x-3 py-2 md:justify-start md:gap-7">
             {links.map(([id, label]) => (
               <li key={id}>
                 <a href={`#${id}`} className={`${textLink} py-1 whitespace-nowrap max-sm:text-xs`}>
@@ -50,7 +50,7 @@ export function Header({ t }: { t: Content }) {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <LanguageToggle label={t.nav.languageToggle} />
           <ThemeToggle t={t} />
           <button type="button" onClick={() => setMode('3d')} aria-label={t.nav.workspace} className={`${secondaryButton} px-3`}>

@@ -1,36 +1,53 @@
-import { createElement, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import type { PreviewName } from '../../i18n/content'
-
-/** Registers `<img-auto-parallax>` once, and only when a preview is about to be seen. */
-let registration: Promise<unknown> | null = null
-const register = () => (registration ??= import('img-auto-parallax/define'))
-
-const REDUCED = '(prefers-reduced-motion: reduce)'
+import { scrollShift } from './parallax'
 
 /**
- * A framed project preview with depth parallax. A plain image holds the space from the start, so
- * nothing shifts, and stays as the only layer when motion is reduced. Depth maps are precompiled,
- * so no depth model is ever downloaded.
+ * A framed project preview that drifts with the scroll and tilts towards the mouse. It is a plain
+ * image moved by CSS transforms, so it still shows if scripting of the effect never runs, and
+ * stays still when motion is reduced.
  */
 export function ParallaxShot({ name, alt, url }: { name: PreviewName; alt: string; url: string }) {
   const frame = useRef<HTMLDivElement>(null)
-  const [enhanced, setEnhanced] = useState(false)
-  const src = `${import.meta.env.BASE_URL}projects/${name}.webp`
 
   useEffect(() => {
     const element = frame.current
-    if (!element || window.matchMedia(REDUCED).matches) return
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return
-        observer.disconnect()
-        // If the component cannot load, the plain image simply stays.
-        register().then(() => setEnhanced(true), () => {})
-      },
-      { rootMargin: '300px' },
-    )
+    if (!element || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let request = 0
+    const update = () => {
+      request = 0
+      const box = element.getBoundingClientRect()
+      element.style.setProperty('--shift', `${scrollShift(box.top, box.height, window.innerHeight)}%`)
+    }
+    const schedule = () => (request ||= requestAnimationFrame(update))
+    const tilt = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse') return
+      const box = element.getBoundingClientRect()
+      element.style.setProperty('--tilt-x', String((event.clientX - box.left) / box.width - 0.5))
+      element.style.setProperty('--tilt-y', String((event.clientY - box.top) / box.height - 0.5))
+    }
+    const rest = () => {
+      element.style.removeProperty('--tilt-x')
+      element.style.removeProperty('--tilt-y')
+    }
+
+    // Only frames on screen listen to the scroll.
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        window.addEventListener('scroll', schedule, { passive: true })
+        schedule()
+      } else window.removeEventListener('scroll', schedule)
+    })
     observer.observe(element)
-    return () => observer.disconnect()
+    element.addEventListener('pointermove', tilt)
+    element.addEventListener('pointerleave', rest)
+    return () => {
+      observer.disconnect()
+      cancelAnimationFrame(request)
+      window.removeEventListener('scroll', schedule)
+      element.removeEventListener('pointermove', tilt)
+      element.removeEventListener('pointerleave', rest)
+    }
   }, [])
 
   return (
@@ -41,22 +58,15 @@ export function ParallaxShot({ name, alt, url }: { name: PreviewName; alt: strin
         ))}
         <span className="ml-2 truncate font-mono text-[11px] text-muted">{url}</span>
       </div>
-      <div ref={frame} className="relative aspect-16/10 overflow-hidden">
-        <img src={src} alt={alt} width={1600} height={1000} loading="lazy" decoding="async" className="size-full object-cover" />
-        {enhanced &&
-          createElement('img-auto-parallax', {
-            // Decorative twin of the image underneath, which carries the description.
-            'aria-hidden': true,
-            src,
-            'src-depth': `${import.meta.env.BASE_URL}projects/${name}.depth.png`,
-            alt: '',
-            trigger: 'scroll hover',
-            strength: '0.025',
-            'focus-depth': '0.45',
-            smoothing: '120',
-            // Slightly enlarged so displaced edges never show.
-            style: { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', scale: '1.03' },
-          })}
+      <div ref={frame} className="parallax relative aspect-16/10 overflow-hidden">
+        <img
+          src={`${import.meta.env.BASE_URL}projects/${name}.webp`}
+          alt={alt}
+          width={1600}
+          height={1000}
+          decoding="async"
+          className="block size-full object-cover"
+        />
       </div>
     </figure>
   )

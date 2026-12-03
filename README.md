@@ -5,7 +5,7 @@ Personal portfolio of **Saúl**, Full-Stack Developer & AI Automation Engineer. 
 ## Highlights
 
 - **Editorial Bento layout.** Asymmetric hero with live Spain time and a teaser for the island, alternating project showcases, a selectable workflow and timelines.
-- **Depth-parallax previews.** Project images react to scroll and pointer through [`img-auto-parallax`](https://github.com/antfu/img-auto-parallax), loaded only when needed. Depth maps are precompiled, so no model is downloaded; with reduced motion they stay as still images.
+- **Parallax previews.** Project images drift with the scroll and tilt towards the mouse using a small CSS transform component, with no extra dependency. With reduced motion they stay still.
 - **Safe visuals.** Incident and habit previews are the real interfaces with demo data; procurement and academic records previews are illustrative mock-ups in which every name and figure is invented.
 - **Light and dark themes.** A toggle in the navbar switches between a midnight-slate dark theme (the default) and a crisp light one. The choice is remembered and applied before first paint, so there is no flash. The 3D island is always daylight.
 - **Bilingual, instantly.** English by default with an EN / ES toggle. Both languages live in typed dictionaries, so a missing translation fails the build.
@@ -24,7 +24,6 @@ Personal portfolio of **Saúl**, Full-Stack Developer & AI Automation Engineer. 
 | State | Zustand (language, theme, 2D/3D mode, island state) |
 | 3D | three, @react-three/fiber, @react-three/drei |
 | Icons and type | lucide-react; Bricolage Grotesque, Instrument Sans and JetBrains Mono (self-hosted) |
-| Parallax | img-auto-parallax |
 
 ## Getting started
 
@@ -36,7 +35,7 @@ npm run dev       # start the dev server
 npm run build     # type-check and build for production
 npm run preview   # serve the production build locally
 npm run lint      # run Oxlint
-npm test          # unit tests for movement, zone rules and previews
+npm test          # unit tests for movement, zone rules, parallax and previews
 ```
 
 ## Project structure
